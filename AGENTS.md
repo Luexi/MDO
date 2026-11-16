@@ -10,6 +10,7 @@ El relevo no concede permisos. Reporta bloqueos del sistema sin eludirlos.
 - Sigue las reglas no negociables del README: `withBase()` para rutas internas, `ButtonLink` para enlaces con apariencia de botón y fuentes documentadas para datos académicos. Omite enlaces desconocidos en vez de inventarlos.
 - El README y [la guía de despliegue](docs/despliegue-github-pages.md) localizan el destino y sus límites; no deduzcas publicación desde un build. `dist/` es salida generada y no se edita a mano.
 - Revisa `git status` antes de editar y conserva trabajo ajeno. No publiques, hagas push, cambies dominios ni gastes dinero sin orden específica de Luis.
+- Equipos de desarrollo: Luis trabaja en varios equipos propios; si dudas en cuál estás, usa la skill `pc-casa` antes de actuar. Llevar una rama de trabajo de un equipo suyo a otro por Git, sin pasar por GitHub, no es publicar y no necesita orden; subir a GitHub, desplegar o aplicar cambios de base de datos sí la necesita, como dice este archivo.
 - **Decisiones dentro del encargo.** Cuando corresponda, busca que el resultado sea claro para quien lo usa (UX), fácil de mantener para quien lo desarrolla (DX) y fiable de consultar u operar por agentes (AX). Conserva el comportamiento esperado y los contratos vigentes. Si estos objetivos compiten, prioriza el objetivo del encargo, la corrección, la seguridad y la accesibilidad; explica el compromiso relevante y valida el recorrido afectado. Este criterio no amplía el alcance ni autoriza refactorizaciones, rediseños o infraestructura no pedidos.
 
 ## Texto visible
