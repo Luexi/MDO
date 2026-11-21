@@ -2,6 +2,9 @@
  * Filtro de tesis por generacion, sin framework.
  * Ver `docs/arquitectura-y-estructura.md`, «6. Islas React y componentes Astro».
  *
+ * Sin JavaScript se ven todas las generaciones, cada una bajo su encabezado, y
+ * la barra de filtros se oculta: el contenido nunca queda inalcanzable.
+ *
  * Contrato del marcado (ver `src/pages/tesis.astro`):
  *   [data-filtro-tesis]                     contenedor
  *   [data-filtro-boton][data-generacion]    boton, con aria-pressed

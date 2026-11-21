@@ -3,6 +3,9 @@
    Vite (hash + prefijo de base automaticos, sin `withBase()`) y el navegador
    los descubre al parsear este CSS, que es bloqueante.
 
+   La carga con `media="print" onload="this.media='all'"` no sirve aqui: el
+   atributo `onload` inline deja de funcionar bajo una CSP estricta.
+
    Se usan las variables de Google Fonts (un archivo cubre todos los pesos)
    limitadas a los subconjuntos `latin` y `latin-ext`, que es lo que necesita el
    espanol. Los `unicode-range` son los mismos que sirve Google.

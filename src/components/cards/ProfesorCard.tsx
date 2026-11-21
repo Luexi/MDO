@@ -25,6 +25,11 @@ export function ProfesorCard({ profesor }: ProfesorCardProps) {
             width={400}
             height={500}
             loading="lazy"
+            /*
+             * El hover acerca ligeramente la imagen, que es un gesto de
+             * invitacion: desaturarla quitaria informacion y la tarjeta se
+             * leeria como deshabilitada.
+             */
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

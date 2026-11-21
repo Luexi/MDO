@@ -11,8 +11,9 @@ export interface ButtonProps
 }
 
 /**
- * Boton real. Para navegar usa `ButtonLink`: ver `README.md`, «Enlaces con
- * apariencia de boton».
+ * Boton real. Para navegar usa `ButtonLink`, no un `<a>` envolviendo esto:
+ * serian dos controles para una sola accion, anunciados los dos por los
+ * lectores de pantalla. Ver `README.md`, «Enlaces con apariencia de boton».
  */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {

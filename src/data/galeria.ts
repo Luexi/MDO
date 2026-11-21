@@ -16,7 +16,7 @@ export interface ImagenGaleria {
    * `src/pages/galeria.astro`.
    */
   src: ImageMetadata;
-  /** Descripcion para lectores de pantalla. Debe describir la imagen, no numerarla. */
+  /** Ver `docs/guia-edicion-y-mantenimiento.md`, «Galeria». */
   alt: string;
   titulo: string;
   descripcion: string;

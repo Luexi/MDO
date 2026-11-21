@@ -15,6 +15,11 @@ export interface ButtonLinkProps
  * contextual del navegador ofrece "abrir en pestaña nueva". Envolverlo en
  * un boton confundia las dos semanticas.
  *
+ * Un boton dentro de un enlace son dos controles para una sola accion, y los
+ * lectores de pantalla anuncian los dos. Por eso el aviso "se abre en una
+ * pestaña nueva" (`externo`) pertenece al enlace que navega y no a un boton
+ * interior.
+ *
  * Ver `README.md`, «Enlaces con apariencia de boton».
  */
 export function ButtonLink({
