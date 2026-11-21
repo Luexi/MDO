@@ -39,8 +39,14 @@ Desde el 2026-11-21 el sitio se instala solo con pnpm, por orden de Luis del
 proyectos»; plan: «Sí, arranca»), con un dia de espera para versiones nuevas.
 
 - `packageManager` fija `pnpm@12.21.0` y el unico lockfile es `pnpm-lock.yaml`,
-  con las mismas versiones que el `package-lock.json` de npm salvo copias que
-  pnpm une (las explica el informe de la migracion en el Taller).
+  con las mismas versiones e integridades que el `package-lock.json` de npm
+  salvo una diferencia de version: `vitest` corre ahora sobre `vite` 6.4.1 y no
+  sobre la 5.4.19 que npm dejaba suelta en la raiz (nadie la declaraba; la
+  recibian `vitest` y, como *peer*, `vitefu` y `@vitejs/plugin-react`). La 6.4.1
+  ya estaba en el arbol (la de `astro`) y cumple el rango que `vitest` declara
+  (`^5 || ^6 || ^7`); lo cubren las pruebas, en verde. El
+  resto son copias anidadas que pnpm une en una version que ya existia (detalle
+  en el informe de la migracion en el Taller).
 - `pnpm-workspace.yaml` lleva los ajustes: `minimumReleaseAge: 1440`,
   `strictDepBuilds: true` y `allowBuilds` con cada script de instalacion
   denegado y su motivo.
