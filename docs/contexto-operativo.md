@@ -52,6 +52,11 @@ proyectos»; plan: «Sí, arranca»), con un dia de espera para versiones nuevas
   guarda le pone un tope que no crece. Lo nuevo se escribe con pnpm.
 - Con pnpm los argumentos van sin `--` delante: pnpm se lo pasa literal al
   comando.
+- Node 26 desde el mismo dia, por orden de Luis del 2026-11-21 («Implementa
+  tdoas tus recomendaciones, autorizo explicitamente»), tras pasar lint,
+  pruebas, guardas y build con Node 26.13.1 y el mismo sitio generado byte a
+  byte. `.node-version` fija 26.13.1 (lo leen los workflows) y `engines.node`
+  admite `>=26 <27`, que en Vercel manda sobre el ajuste del proyecto.
 - Descartado: seguir con npm, que no tiene la espera de un dia ni bloquea
   scripts de instalacion, y el hoisting de compatibilidad, que no hace falta
   porque ninguna dependencia queda sin declarar.

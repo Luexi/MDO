@@ -45,7 +45,8 @@ redirigiendo al dominio propio.
 defecto de `astro.config.mjs` (base `/`). No lee las variables del workflow: su
 canonico sale del valor escrito en el codigo. Instala con pnpm, que detecta por
 `pnpm-lock.yaml`, en la version de `packageManager`; el `preinstall` corta el
-build si instalara otro gestor.
+build si instalara otro gestor. Compila con Node 26: `engines.node` de
+`package.json` manda sobre el Node del ajuste del proyecto de Vercel.
 
 **GitHub Pages** usa `.github/workflows/deploy.yml`, que se dispara en cada
 `push` a `main` y tambien a mano desde la pestaña **Actions**. El workflow:

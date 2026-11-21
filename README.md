@@ -32,7 +32,7 @@ sistemas. Ver `docs/despliegue-github-pages.md`.
 
 ## 2) Requisitos
 
-- Node.js 20+
+- Node.js 26 (`.node-version` fija 26.13.1; `engines` admite cualquier 26). Node 26 ya no trae Corepack: pnpm se instala aparte
 - pnpm 12.21.0, fijado en `packageManager`. Se instala solo con pnpm: con npm la instalacion falla a proposito (ver «Solo pnpm» en `docs/contexto-operativo.md`)
 
 ## 3) Comandos
