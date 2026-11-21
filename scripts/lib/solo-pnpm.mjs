@@ -47,7 +47,8 @@ const COMANDO_NPM = new RegExp(
 );
 const OPCION_CARPETA = /(?:^|\s)(?:--prefix|-C|--dir)(?:=|\s+)(\S+)/;
 const NPX = /\bnpx\b/;
-const NPM_COMO_COMANDO = /["'`]npm(?:\.cmd)?["'`]/;
+// Sin `:` detras: la clave `"npm"` de `engines` no es un comando.
+const NPM_COMO_COMANDO = /["'`]npm(?:\.cmd)?["'`](?!\s*:)/;
 const NPM_EXECPATH = /\bnpm_execpath\b/;
 const PNPM_POR_PATH = 'pnpm por el PATH (shell: process.platform === "win32" en Windows)';
 
@@ -159,7 +160,8 @@ function erroresDeWorkspace(workspace) {
 }
 
 function erroresDeComandos({ path: archivo, text }) {
-  if (PROPIOS.has(archivo)) return [];
+  // Un lockfile ajeno ya tiene su error; su contenido es ruido.
+  if (PROPIOS.has(archivo) || LOCKFILES_AJENOS.has(archivo.split("/").pop())) return [];
   const hallazgos = [];
   text.split(/\r?\n/).forEach((linea, indice) => {
     const usa = reemplazoDeComando(archivo, linea) ?? errorDeAccion(archivo, linea);

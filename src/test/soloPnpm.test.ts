@@ -90,6 +90,13 @@ describe("solo pnpm: lockfiles", () => {
     expect(hallados[0]).toContain("pnpm install");
   });
 
+  it("da un solo error por un lockfile ajeno, aunque su contenido nombre npm", () => {
+    const texto = '      "engines": {\n        "npm": ">=7.0.0"\n      }\n';
+    const hallados = errores([{ path: "package-lock.json", text: texto }]);
+    expect(hallados).toHaveLength(1);
+    expect(hallados[0]).toContain("lockfile de otro gestor");
+  });
+
   it("rechaza un segundo pnpm-lock.yaml fuera de la raiz", () => {
     const hallados = errores([{ path: "src/pnpm-lock.yaml" }]);
     expect(hallados).toHaveLength(1);
@@ -156,6 +163,10 @@ describe("solo pnpm: comandos", () => {
       "La guarda rechaza npm i18n? No: i18n no es un subcomando.",
     ].join("\n");
     expect(errores([{ path: "README.md", text: texto }])).toEqual([]);
+  });
+
+  it("no toma la clave npm de engines por un comando", () => {
+    expect(errores([{ path: "package.json", text: '  "engines": { "npm": ">=10" },\n' }])).toEqual([]);
   });
 
   it("acepta los nombres de log de npm en .gitignore", () => {
@@ -279,6 +290,7 @@ describe("solo pnpm: acciones de GitHub", () => {
     "        uses: pnpm/action-setup@v6.1.1",
     "        uses: 'actions/deploy-pages@v4'",
     "        uses: actions/checkout@11bd719",
+    "        uses: actions/checkout@11bd719 # v4.2.2",
     `        uses: actions/checkout@${sha}`,
   ])("rechaza %s", (linea) => {
     const hallados = errores([{ path: workflow, text: `primera\n${linea}\n` }]);
