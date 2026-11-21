@@ -4,7 +4,7 @@ Guia operativa para editar contenido, imagenes, secciones y componentes sin romp
 
 ## 0. Tres reglas que evitan la mayoria de los problemas
 
-1. **Toda ruta interna se escribe con `withBase()`.** El sitio vive en la subruta `/MDO` de GitHub Pages. Escribir `/assets/foto.jpg` directo funciona en local y se rompe en produccion.
+1. **Toda ruta interna se escribe con `withBase()`.** El sitio vive en la raiz en Vercel y en la subruta `/MDO` en el respaldo de GitHub Pages. Escribir `/assets/foto.jpg` directo funciona en local y en Vercel y se rompe en Pages.
 
    ```astro
    ---
@@ -21,7 +21,7 @@ Guia operativa para editar contenido, imagenes, secciones y componentes sin romp
 ## 1. Checklist rapido antes de cambiar
 
 1. `pnpm install` (si no instalaste deps)
-2. `pnpm run dev` y abre `http://localhost:8080/MDO`
+2. `pnpm run dev` y abre `http://localhost:8080/`
 3. Identifica el tipo de cambio: contenido, assets, estructura visual o nueva funcionalidad
 
 ## 2. Edicion de contenido (caso mas comun)
@@ -215,8 +215,8 @@ Los nombres de slot son fijos (`panel-1`, `panel-2`, `panel-3`) porque Astro exi
 2. `pnpm run lint`
 3. `pnpm run test`
 4. `pnpm run build`
-5. Revisar en `pnpm run preview` (recuerda la subruta `/MDO`)
-6. Commit y PR contra `main`
+5. Revisar en `pnpm run preview` (sirve la base `/`, como Vercel)
+6. Commit local; subir a `main` publica y solo se hace con la orden de Luis
 
 El workflow de despliegue repite lint, pruebas y build. Si algo falla, no publica.
 

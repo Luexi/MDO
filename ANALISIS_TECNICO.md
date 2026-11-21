@@ -2,7 +2,7 @@
 
 Este documento proporciona un análisis detallado de la estructura, propósito, arquitectura y funcionamiento del sitio web de la **Maestría en Dirección de Organizaciones (MDO)** de la Universidad Autónoma de Guerrero.
 
-Última actualización: 2026-07-25
+Última actualización: 2026-11-21
 
 ## 1. Propósito del Proyecto
 
@@ -60,7 +60,7 @@ de framework. Solo `/galeria` carga React.
 
 ```text
 MDO/
-├── .github/workflows/      # Despliegue a GitHub Pages
+├── .github/workflows/      # Controles y respaldo en GitHub Pages
 ├── public/                 # Archivos estáticos servidos tal cual
 │   ├── assets/             # Imágenes, logos, documentos
 │   └── favicon.svg
@@ -127,22 +127,22 @@ No es una capa cosmética, condiciona decisiones de implementación:
 
 ## 6. Base de despliegue
 
-El sitio vive temporalmente en una subruta de GitHub Pages (`/MDO`) y migrará a `maestriadirecciondeorganizaciones.uagro.mx`, donde la base vuelve a ser `/`.
+La base de despliegue no es fija. El sitio público vive en la raíz de Vercel (`/`) y la copia de respaldo, en la subruta `/MDO` de GitHub Pages; `PUBLIC_BASE_PATH` vale `/` por omisión y el workflow de Pages la fija en `/MDO`. Si `maestriadirecciondeorganizaciones.uagro.mx` llega a servir el sitio, la base seguirá siendo `/`.
 
 Astro prefija por su cuenta los assets que empaqueta y las rutas de página, pero **no** reescribe los `src` ni `href` escritos a mano ni lo que vive en `public/`. Por eso ninguna ruta está cableada: todas pasan por `withBase()` en `src/lib/paths.ts`.
 
-Consecuencia práctica: cambiar de dominio es editar dos variables de entorno en el workflow y añadir un archivo `CNAME`. No hay que tocar ningún componente.
+Consecuencia práctica: cambiar de base o de dominio es editar variables de entorno (`PUBLIC_BASE_PATH`, `PUBLIC_SITE_URL` y `PUBLIC_CANONICAL_URL`) y, en Pages, añadir un archivo `CNAME`. No hay que tocar ningún componente. El procedimiento está en `docs/despliegue-github-pages.md`.
 
 ## 7. Ciclo de Vida y Despliegue
 
-1. **Desarrollo (`pnpm run dev`)**: servidor local en `http://localhost:8080/MDO` con recarga en caliente.
+1. **Desarrollo (`pnpm run dev`)**: servidor local en `http://localhost:8080/` con recarga en caliente.
 
 2. **Construcción (`pnpm run build`)**, en tres etapas:
    - `check-enlaces`: falla si hay URLs de marcador, anclas vacías o referencias al hosting anterior.
    - `astro check`: validación de tipos.
    - `astro build`: genera `dist/`.
 
-3. **Producción**: GitHub Actions ejecuta lint, pruebas y build en cada push a `main`, y publica `dist/` en Pages. Si algo falla, no se publica nada.
+3. **Producción**: Vercel compila y publica el sitio público en cada push a `main`. GitHub Actions ejecuta lint, pruebas y build y publica `dist/` en Pages como respaldo; si algo falla ahí, no se publica la copia. Un push que solo toca documentación no despliega en ninguno.
 
 ## 8. Mantenimiento
 
@@ -150,6 +150,6 @@ Consecuencia práctica: cambiar de dominio es editar dos variables de entorno en
 2. Subir imágenes a `public/assets/` con `width` y `height` declarados en el marcado.
 3. Probar localmente (`pnpm run dev`).
 4. Verificar (`pnpm run lint`, `pnpm run test`, `pnpm run build`).
-5. Push a `main`: el despliegue es automático.
+5. Push a `main` (solo con la orden de Luis): el despliegue es automático.
 
 Ver `docs/guia-edicion-y-mantenimiento.md` para el detalle por tipo de cambio y `docs/despliegue-github-pages.md` para el procedimiento de dominio.

@@ -20,7 +20,7 @@ Prueba su recorrido en móvil y escritorio, con datos de prueba cuando hagan fal
 
 ## Operación local
 
-- Solo pnpm: `pnpm install --frozen-lockfile`; los argumentos van sin `--` delante. Arranque: `pnpm run dev` (`http://localhost:8080/MDO`).
+- Solo pnpm: `pnpm install --frozen-lockfile`; los argumentos van sin `--` delante. Arranque: `pnpm run dev` (`http://localhost:8080/`).
 - Guardas: `check:enlaces` corre dentro de `build`; `check:pnpm` corre en cada push (`.github/workflows/controles.yml`), y el `preinstall` corta toda instalación que no haga pnpm.
 - `pnpm run build` es un build de producción: va por el candado del equipo.
 

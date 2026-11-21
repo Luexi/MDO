@@ -48,7 +48,7 @@ pnpm run check:enlaces
 pnpm run check:pnpm
 ```
 
-- `dev`: servidor local en `http://localhost:8080/MDO`
+- `dev`: servidor local en `http://localhost:8080/`
 - `build`: valida enlaces, corre `astro check` y genera el sitio en `dist/`
 - `preview`: sirve localmente lo generado en `dist/`
 - `check:enlaces`: guard que falla si hay URLs de marcador o anclas vacias
@@ -56,17 +56,18 @@ pnpm run check:pnpm
 - `test:unit`: el mismo `test`, con el nombre del estandar de proyecto del Taller
 - Los argumentos van sin `--` delante (`pnpm run dev --open`): pnpm se lo pasa literal al comando
 
-> El sitio vive en la subruta `/MDO` mientras esta en GitHub Pages de proyecto,
-> asi que en local tambien. Abrir `http://localhost:8080` sin la subruta da 404,
-> y es correcto: reproduce produccion.
+> En local la base es `/`, igual que en Vercel. La subruta `/MDO` es solo la del
+> respaldo en GitHub Pages, que la fija con `PUBLIC_BASE_PATH=/MDO` en su
+> workflow. Para reproducirla: `PUBLIC_BASE_PATH=/MDO pnpm run dev`; con ella,
+> `http://localhost:8080/MDO` responde y `http://localhost:8080/` da 404.
 
 ## 4) Flujo recomendado de trabajo
 
-1. Crea una rama para el cambio.
+1. Trabaja en una rama local para el cambio.
 2. Edita contenido (normalmente en `src/data/*`) o componentes y paginas.
 3. Ejecuta `pnpm run lint`, `pnpm run test`, `pnpm run check:pnpm` y `pnpm run build`.
 4. Valida visualmente en `pnpm run dev`.
-5. Haz commit con mensaje claro y abre PR contra `main`.
+5. Haz commit con mensaje claro. Subir a `main` publica el sitio y solo se hace con la orden de Luis; sin ella, entrega el cambio local.
 
 ## 5) Estructura del proyecto (resumen)
 
@@ -152,9 +153,10 @@ nueva" para lectores de pantalla.
 
 ## 8) Deploy
 
-Automatico en cada push a `main` mediante GitHub Actions. Ver
-`docs/despliegue-github-pages.md` para la configuracion inicial y para el
-procedimiento de cambio al dominio propio.
+Cada push a `main` despliega en Vercel, que sirve el sitio publico, y GitHub
+Actions publica la copia de respaldo en GitHub Pages; un push que solo toca
+documentacion no dispara ninguno de los dos. Ver `docs/despliegue-github-pages.md`
+para los tres destinos y el procedimiento de cambio al dominio propio.
 
 ## 9) Nota importante
 

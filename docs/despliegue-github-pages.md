@@ -172,13 +172,13 @@ maestriadirecciondeorganizaciones  CNAME  luexi.github.io.
 
 ## 5. Desarrollo local
 
-`pnpm run dev` y `pnpm run preview` respetan la misma base, asi que el sitio local vive en:
+`pnpm run dev` y `pnpm run preview` respetan `PUBLIC_BASE_PATH`, que por omision es `/` (la base de Vercel), asi que el sitio local vive en:
 
 ```text
-http://localhost:8080/MDO
+http://localhost:8080/
 ```
 
-Si abres `http://localhost:8080` sin la subruta veras un 404. Es el comportamiento correcto y reproduce produccion.
+La subruta `/MDO` es la del respaldo en GitHub Pages, cuyo workflow fija `PUBLIC_BASE_PATH=/MDO`. Para reproducirla en local, `PUBLIC_BASE_PATH=/MDO pnpm run dev`: entonces `/MDO` responde y `/` da 404.
 
 Para probar en local como se vera con el dominio propio:
 

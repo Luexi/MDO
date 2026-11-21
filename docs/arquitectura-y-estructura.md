@@ -78,7 +78,7 @@ Cada archivo en `src/pages/` define una ruta:
 - `profesores/[slug].astro` -> `/profesores/:slug`
 - `404.astro` -> pagina 404
 
-Las URLs publicas llevan ademas la base de despliegue (`/MDO` hoy). Ver la seccion 10.
+Las URLs publicas llevan ademas la base de despliegue (`/` en Vercel y `/MDO` en el respaldo de GitHub Pages). Ver la seccion 10.
 
 ### Ruta dinamica de profesores
 
@@ -223,7 +223,7 @@ dibuja por su cuenta y que, sin declararlas, llegan con los grises del sistema.
 
 ## 10. Base de despliegue y canonico
 
-El sitio vive en una subruta de GitHub Pages (`/MDO`) y migrara a un dominio propio, donde la base vuelve a ser `/`. Astro prefija lo que empaqueta, pero no los `src` ni `href` escritos a mano ni lo que vive en `public/`.
+La base de despliegue no es fija: es `/` en Vercel, el sitio publico, y `/MDO` en el respaldo de GitHub Pages, y seria `/` en un dominio propio. Astro prefija lo que empaqueta, pero no los `src` ni `href` escritos a mano ni lo que vive en `public/`.
 
 Por eso **toda ruta interna pasa por `withBase()`** (`src/lib/paths.ts`).
 
