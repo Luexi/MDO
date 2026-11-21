@@ -53,6 +53,7 @@ pnpm run check:pnpm
 - `preview`: sirve localmente lo generado en `dist/`
 - `check:enlaces`: guard que falla si hay URLs de marcador o anclas vacias
 - `check:pnpm`: guard que falla si vuelve npm (lockfile, comandos) o una accion de GitHub sin SHA; corre en cada push
+- `test:unit`: el mismo `test`, con el nombre del estandar de proyecto del Taller
 - Los argumentos van sin `--` delante (`pnpm run dev --open`): pnpm se lo pasa literal al comando
 
 > El sitio vive en la subruta `/MDO` mientras esta en GitHub Pages de proyecto,

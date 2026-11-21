@@ -16,6 +16,7 @@
     "preview": "astro preview --host --port 8080",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:unit": "pnpm run test",
     "test:watch": "vitest"
   },
   "dependencies": {
