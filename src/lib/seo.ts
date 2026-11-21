@@ -20,12 +20,8 @@ import { withoutBase } from "@/lib/paths";
  * GitHub Pages compila el mismo sitio, pero nadie enlaza a esa direccion. Emite
  * este mismo canonico para no competir por la indexacion.
  *
- * CUIDADO: la documentacion del repositorio describio un tiempo GitHub Pages
- * como "produccion" y Vercel como algo temporal. No es lo que pasa en la
- * practica, y esa confusion ya provoco una vez que el canonico apuntara al
- * sitio equivocado: la pagina del QR pedia a los buscadores que indexaran otra.
- * Antes de tocar este valor, comprueba a donde va el QR y a donde redirige el
- * dominio de la UAGro.
+ * CUIDADO: antes de tocar este valor, comprueba a donde va el QR y a donde
+ * redirige el dominio de la UAGro.
  *
  * ESTADO DESEABLE: que `maestriadirecciondeorganizaciones.uagro.mx` sirva el
  * sitio en vez de redirigir, y pase a ser el canonico. Depende del area de

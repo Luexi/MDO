@@ -7,8 +7,7 @@ import { withBase } from "@/lib/paths";
 /*
  * El programa registra una sola linea de generacion y aplicacion del
  * conocimiento. El titulo y el copy estan en singular para que coincidan con el
- * contenido: antes la pagina se anunciaba en plural ("Líneas de Investigación",
- * "estas líneas de investigación") mostrando un unico elemento.
+ * contenido.
  */
 const lineas = [
   {
@@ -85,9 +84,7 @@ const esSingular = lineas.length === 1;
           ¿Te interesa investigar con nosotros?
         </h2>
         {/*
-          `text-foreground/80` y no `text-muted-foreground`: sobre `bg-primary/5`
-          ese token cae a 4.46:1, por debajo del minimo AA. Ver la nota de
-          `--muted-foreground` en global.css.
+          Ver `docs/arquitectura-y-estructura.md`, «Contraste».
         */}
         <p class="mx-auto max-w-2xl text-foreground/80">
           El núcleo académico está conformado por investigadoras e

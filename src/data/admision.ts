@@ -2,9 +2,7 @@
  * Datos del proceso de admision. Fuente unica para la portada y para
  * /convocatoria.
  *
- * FUENTE RECTORA: `public/convocatoria.webp`, el cartel oficial publicado por
- * el programa. Si algo de este archivo difiere del cartel, gana el cartel. Es
- * la misma regla que el proyecto aplica al nucleo academico con su PDF.
+ * Fuente rectora: ver `docs/contexto-operativo.md`, «6. Fuentes rectoras».
  *
  * Al publicar una convocatoria nueva: sustituye la imagen, actualiza este
  * archivo contra ella y revisa `convocatoriaVigente`.
@@ -39,13 +37,6 @@ export interface PreguntaFrecuente {
   respuesta: string;
 }
 
-/**
- * Estado de la convocatoria publicada en el cartel.
- *
- * La convocatoria para la generacion febrero de 2027 ya esta publicada. El
- * pre-registro comienza el 19 de octubre de 2026, por lo que todavia no hay una
- * etapa vigente que deba destacarse en la portada.
- */
 export const convocatoriaVigente = {
   generacion: "Generación febrero 2027",
   modalidad: "Escolarizada",
@@ -53,11 +44,9 @@ export const convocatoriaVigente = {
   nota: "La convocatoria para la generación febrero de 2027 está publicada. El pre-registro inicia el 19 de octubre de 2026.",
 } as const;
 
-/** Perfil de aspirante al que se dirige la convocatoria, segun el cartel. */
 export const dirigidoA =
   "Personas egresadas en contaduría, administración, turismo, economía, mercadotecnia y áreas disciplinares afines, con disposición para el trabajo colaborativo, la investigación aplicada y la solución de problemas organizacionales, alto sentido ético y responsabilidad social.";
 
-/** Calendario tal como aparece en el cartel oficial. */
 export const calendarioAdmision: HitoCalendario[] = [
   {
     fecha: "19 al 30 de octubre de 2026",
@@ -98,21 +87,12 @@ export const calendarioAdmision: HitoCalendario[] = [
 ];
 
 /**
- * La etapa en curso, o `undefined` si ninguna esta marcada.
- *
  * Devolver `undefined` en vez de caer al primer hito es deliberado: sin etapa
  * en curso, la portada prefiere no decir nada antes que senalar una que ya paso.
  */
 export const etapaVigente: HitoCalendario | undefined =
   calendarioAdmision.find((hito) => hito.activo);
 
-/**
- * Ponderacion del proceso de seleccion, segun el cartel.
- *
- * Este dato solo existia dentro de la imagen, donde es ilegible en movil y no
- * lo alcanza un lector de pantalla. Es de los primeros que consulta un
- * aspirante para saber donde jugarse el ingreso.
- */
 export const criteriosSeleccion: CriterioSeleccion[] = [
   { criterio: "Examen EXANI-III", ponderacion: 20 },
   {

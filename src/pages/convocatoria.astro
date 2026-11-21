@@ -40,9 +40,7 @@ import { withBase } from "@/lib/paths";
     <div class="mx-auto max-w-5xl px-4">
       {/*
         El calendario, los requisitos y la ponderacion se publican en HTML,
-        tomados del cartel oficial, que es la fuente rectora. Antes solo existian
-        dentro de la imagen: ilegibles a 390 px y fuera del alcance de un lector
-        de pantalla.
+        tomados del cartel oficial, que es la fuente rectora.
       */}
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div class="space-y-12">
@@ -261,10 +259,10 @@ import { withBase } from "@/lib/paths";
         <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             {/*
-              En escritorio esta barra lateral es la columna derecha del grid,
-              o sea que el cartel esta DENTRO del viewport al cargar. Con
-              `loading="lazy"` el navegador retrasaba su descarga hasta despues
-              del layout: el antipatron clasico de LCP. Ahora carga de inmediato.
+              En escritorio esta barra lateral es la columna derecha del grid, o sea que
+              el cartel esta DENTRO del viewport al cargar: con `loading="lazy"` el
+              navegador retrasaria su descarga hasta despues del layout (el antipatron
+              clasico de LCP), asi que carga de inmediato.
 
               Y se sirve a la medida. El archivo original son 1241x1600 y 285 KB
               para una columna de 320 px: cuatro veces mas de lo necesario y el

@@ -1,15 +1,9 @@
 /**
- * Arquitectura de navegacion del sitio.
- *
- * La navegacion pasa de nueve destinos planos a tres grupos, uno por cada
- * pregunta real de las audiencias del programa:
+ * Tres grupos, uno por cada pregunta real de las audiencias del programa:
  *
  *  - Admisión  -> "¿cómo entro?"        (aspirantes)
  *  - Programa  -> "¿es serio esto?"     (aspirantes y evaluadores del SNP)
  *  - Comunidad -> "¿quiénes son?"       (evaluadores y estudiantes)
- *
- * Ninguna URL cambia: los destinos son los mismos y solo se reagrupan, para no
- * romper el SEO ya indexado ni la memoria muscular de quien ya usaba el sitio.
  */
 import { withBase } from "@/lib/paths";
 
@@ -114,7 +108,6 @@ export const ctaPrincipal = {
   href: "/convocatoria",
 } as const;
 
-/** Enlaces del footer, agrupados igual que la navegacion principal. */
 export const enlacesFooter = navGrupos;
 
 /**
@@ -134,11 +127,7 @@ function mismaPagina(href: string, rutaActual: string): boolean {
  * Devuelve true si `href` ES la pagina actual, y por tanto merece
  * `aria-current="page"`.
  *
- * Exige que el destino NO lleve ancla. Antes bastaba con que coincidiera la
- * ruta, asi que en /convocatoria se marcaban DOS destinos distintos como
- * pagina actual: "Convocatoria" y "Preguntas frecuentes"
- * (/convocatoria#preguntas-frecuentes). Un lector de pantalla anunciaba
- * "pagina actual" dos veces y el menu movil pintaba dos entradas en azul.
+ * Exige que el destino NO lleve ancla.
  *
  * Un enlace con ancla apunta a una SECCION de la pagina, no a la pagina. Y el
  * fragmento no llega nunca al servidor, asi que en build no hay forma de saber

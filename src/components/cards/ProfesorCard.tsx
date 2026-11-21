@@ -25,12 +25,6 @@ export function ProfesorCard({ profesor }: ProfesorCardProps) {
             width={400}
             height={500}
             loading="lazy"
-            /*
-             * Antes el hover aplicaba `grayscale`, de modo que la interaccion
-             * QUITABA informacion y la tarjeta se leia como deshabilitada. Ahora
-             * el hover acerca ligeramente la imagen, que es un gesto de
-             * invitacion y no de desactivacion.
-             */
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -44,11 +38,6 @@ export function ProfesorCard({ profesor }: ProfesorCardProps) {
         <h3 className="font-display text-lg font-semibold leading-tight text-foreground">
           {profesor.grado} {profesor.nombre}
         </h3>
-        {/*
-         * La linea de investigacion ya existia en los datos y la tarjeta la
-         * ignoraba: las dieciseis fichas se veian identicas salvo por la foto y
-         * habia que abrir cada una para saber de que se ocupa cada quien.
-         */}
         {profesor.linea && (
           <p className="mt-2 text-sm leading-snug text-muted-foreground">
             {profesor.linea}

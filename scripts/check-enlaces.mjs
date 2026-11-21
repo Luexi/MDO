@@ -2,16 +2,7 @@
 /**
  * Guard de build: impide volver a publicar enlaces rotos o mal construidos.
  *
- * El sitio estuvo en produccion con once URLs de marcador
- * (`drive.google.com/file/d/PLACEHOLDER_CONVOCATORIA` y similares) en sus dos
- * llamadas a la accion principales, en los seis documentos del repositorio y en
- * tres de las cinco tesis. Un aspirante que pulsaba "Descargar convocatoria"
- * aterrizaba en un error de Google Drive fuera del dominio y sin retorno.
- *
- * Este script corre antes de `astro build` y falla la compilacion si detecta
- * cualquiera de las reglas de abajo. La forma correcta de expresar "todavia no
- * hay documento" es omitir el campo `linkDrive`, que hace que la tarjeta se
- * renderice con la insignia "En proceso".
+ * Ver `docs/despliegue-github-pages.md`, «6. Guard de enlaces».
  *
  * ESCAPE: si una linea menciona un patron a proposito (documentacion, la
  * configuracion del host canonico), marcala con el comentario
@@ -29,14 +20,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const raiz = () => fileURLToPath(new URL("..", import.meta.url));
 const DIRECTORIOS = ["src"];
 const EXTENSIONES = [".astro", ".ts", ".tsx", ".js", ".jsx", ".md", ".json"];
-/*
- * Las pruebas contienen a proposito ejemplos de todo lo que este guard
- * prohibe: son las fixtures con las que se verifica que cada regla dispara.
- */
 const EXCLUIDOS = ["src/test/"];
 export const MARCA_ESCAPE = "check-enlaces-ok";
 
-/** Reglas que se evaluan linea a linea. */
 export const REGLAS_LINEA = [
   {
     id: "placeholder",
@@ -53,17 +39,8 @@ export const REGLAS_LINEA = [
   {
     id: "host-cableado",
     /*
-     * Solo dispara dentro de `href`/`src`, no en prosa.
-     *
-     * La regla anterior prohibia `mdo-alpha.vercel.app` en cualquier posicion
-     * con el mensaje "El sitio se publica en GitHub Pages". Eso dejo de ser
-     * cierto: Vercel volvio a produccion porque el QR del cartel impreso apunta
-     * ahi (ver docs/contexto-operativo.md). El guard prohibia justamente el
-     * dominio del que depende la convocatoria en papel, y bloqueaba tambien la
-     * declaracion del host canonico en `src/lib/seo.ts`.
-     *
-     * Lo que si sigue siendo un error es cablear un host en un enlace o en un
-     * `src`: eso rompe al cambiar de dominio. Toda ruta interna pasa por
+     * Solo dispara dentro de `href`/`src`, no en prosa: cablear un host en un enlace
+     * o en un `src` rompe al cambiar de dominio. Toda ruta interna pasa por
      * `withBase()`.
      */
     patron:
@@ -83,11 +60,8 @@ export const REGLAS_ARCHIVO = [
      * `<a>` envolviendo un boton. El modelo de contenido de `<a>` excluye
      * contenido interactivo: el resultado es HTML invalido y dos controles
      * anidados para una sola accion, que los lectores de pantalla anuncian de
-     * forma inconsistente.
-     *
-     * Este patron llego a estar en seis sitios del proyecto a la vez, asi que
-     * se vigila. La pieza correcta es `ButtonLink` (`.tsx` para islas React,
-     * `.astro` para paginas).
+     * forma inconsistente. La pieza correcta es `ButtonLink` (`.tsx` para islas
+     * React, `.astro` para paginas).
      */
     patron: /<a(?:\s[^>]*)?>\s*<[Bb]utton\b/g,
     mensaje:

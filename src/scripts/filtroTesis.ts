@@ -1,20 +1,6 @@
 /**
  * Filtro de tesis por generacion, sin framework.
- *
- * Antes esto era una isla React con `client:idle`. La pagina /tesis descargaba
- * 43.9 KB comprimidos del runtime de React mas 9.9 KB del componente para
- * gestionar UNA cadena de estado: la generacion seleccionada. La galeria si
- * justifica React (dialogo modal, contencion de foco, teclado); un filtro de
- * tres botones no.
- *
- * Es ademas la regla que el propio proyecto se dio y estaba incumpliendo:
- * "Prefiere un `<script>` en `src/scripts/` sobre una isla React cuando el
- * estado sea simple" (docs/arquitectura-y-estructura.md, seccion 14).
- *
- * Las tarjetas ahora se renderizan las tres generaciones en el servidor y el
- * script solo conmuta el atributo `hidden`. Sin JavaScript se ven todas, cada
- * una bajo su encabezado, y la barra de filtros se oculta: el contenido nunca
- * queda inalcanzable.
+ * Ver `docs/arquitectura-y-estructura.md`, «6. Islas React y componentes Astro».
  *
  * Contrato del marcado (ver `src/pages/tesis.astro`):
  *   [data-filtro-tesis]                     contenedor

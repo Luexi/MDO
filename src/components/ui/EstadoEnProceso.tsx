@@ -9,7 +9,7 @@ interface EstadoEnProcesoProps {
 /**
  * Insignia de estado para las tarjetas cuyo documento aun no tiene URL publica.
  *
- * Antes esto era un `<Button disabled>`, lo que traia tres problemas:
+ * No es un `<Button disabled>`, por tres razones:
  *
  *  1. Es informacion, no un control. Prometia una accion que no existe.
  *  2. `disabled` lo saca del orden de tabulacion, asi que quien navega saltando

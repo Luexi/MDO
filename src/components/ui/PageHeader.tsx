@@ -6,9 +6,7 @@ interface PageHeaderProps {
   subtitle?: string;
   /**
    * Micro-rotulo sobre el titulo. Usalo solo cuando aporte informacion que el
-   * titulo no da. Antes se aplicaba en nueve de doce paginas con valores que
-   * repetian el titulo ("Documentos" sobre "Repositorio de Documentos"), lo que
-   * producia el mismo ritmo plantillado en todo el sitio.
+   * titulo no da.
    */
   badge?: string;
   children?: ReactNode;
@@ -23,10 +21,6 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    // Relleno reducido respecto a `py-16 md:py-24`. Sumado al `pt-24` del
-    // <main>, aquella cabecera empujaba el contenido util a unos 620 px del
-    // borde superior: en /tesis el 70% de la primera pantalla era degradado
-    // vacio con tres lineas de texto centradas, y se repetia igual en 8 paginas.
     <section className={cn("relative overflow-hidden py-10 md:py-14", className)}>
       <div className="absolute inset-0 bg-hero-gradient" />
       <div className="absolute inset-0 bg-spotlight" />

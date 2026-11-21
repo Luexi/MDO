@@ -11,11 +11,9 @@ export interface ImagenGaleria {
   /**
    * Imagen importada, no una ruta.
    *
-   * Antes eran cadenas apuntando a `public/assets/galeria/*.jpg`, que el
-   * navegador descargaba tal cual: cinco JPEG de 1200x900 y ~800 KB en total
-   * para pintar miniaturas de 400 px. Al importarlas, Astro conoce sus
-   * dimensiones reales, genera las variantes que hagan falta y las convierte a
-   * un formato moderno. Ver `src/pages/galeria.astro`.
+   * Al importarlas, Astro conoce sus dimensiones reales, genera las variantes
+   * que hagan falta y las convierte a un formato moderno. Ver
+   * `src/pages/galeria.astro`.
    */
   src: ImageMetadata;
   /** Descripcion para lectores de pantalla. Debe describir la imagen, no numerarla. */
@@ -26,11 +24,6 @@ export interface ImagenGaleria {
 
 /**
  * Los textos describen lo que se ve en cada fotografia.
- *
- * Antes las cinco imagenes compartian el mismo `titulo` ("Galería MDO"), la
- * misma `descripcion` y un `alt` numerado ("Galería MDO - imagen 1"), de modo
- * que un lector de pantalla anunciaba cinco veces lo mismo y el carrusel
- * repetia el mismo rotulo en cada diapositiva.
  *
  * Si conoces el nombre, la fecha o la sede exacta de alguno de estos eventos,
  * este es el lugar donde precisarlo.

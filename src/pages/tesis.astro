@@ -7,9 +7,7 @@ import { generaciones, tesis } from "@/data/tesis";
 
 /*
  * Las tres generaciones se renderizan en el servidor y el script solo conmuta
- * `hidden`. Antes esto era una isla React (`TesisFiltro.tsx`) que traia 54 KB
- * comprimidos de framework a la pagina para gestionar una sola cadena de
- * estado. Ver `src/scripts/filtroTesis.ts`.
+ * `hidden`. Ver `src/scripts/filtroTesis.ts`.
  */
 const porGeneracion = generaciones.map((generacion) => ({
   ...generacion,
@@ -91,14 +89,7 @@ const porGeneracion = generaciones.map((generacion) => ({
       }
 
       {/*
-        `text-foreground/80` y no `text-muted-foreground`: sobre `bg-primary/5`
-        ese token cae a 4.46:1, por debajo del minimo AA. Ver la nota de
-        `--muted-foreground` en global.css.
-
-        El texto anterior afirmaba que "los documentos estan disponibles en
-        formato PDF a traves de Google Drive". Ninguna de las cinco tesis tiene
-        hoy enlace publicado: las cinco se muestran "En proceso". La afirmacion
-        contradecia lo que la propia pagina enseña.
+        Ver `docs/arquitectura-y-estructura.md`, «Contraste».
       */}
       <div class="mt-12 rounded-2xl bg-primary/5 p-8">
         <div class="flex items-start gap-4">

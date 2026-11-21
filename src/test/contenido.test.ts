@@ -64,8 +64,6 @@ describe("tesis", () => {
   });
 
   it("el id y la etiqueta de cada generacion usan el mismo guion", () => {
-    // Antes convivian "2023–2025" (guion medio) y "2023-2025" en la misma
-    // pantalla: el filtro y la insignia escribian distinto el mismo rango.
     for (const generacion of generaciones) {
       expect(generacion.label).toBe(generacion.id);
     }
@@ -85,8 +83,8 @@ describe("profesores", () => {
   });
 
   it("no arrastra marcas de la captura del PDF", () => {
-    // Se eliminaron 48 marcas "(PDF NA)" del historial academico; esta prueba
-    // impide que vuelvan al reimportar las fichas.
+    // Las marcas "(PDF NA)" del historial academico vienen de la captura del PDF:
+    // esta prueba impide que vuelvan al reimportar las fichas.
     for (const profesor of profesores) {
       const texto = [
         profesor.semblanza ?? "",

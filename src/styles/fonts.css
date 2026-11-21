@@ -1,19 +1,5 @@
-/* ============================================
-   Tipografia auto-hospedada
-   ============================================
-
-   Antes las dos familias se pedian a fonts.googleapis.com con el truco
-   `media="print" onload="this.media='all'"`. Eso desbloqueaba el render, pero
-   traia tres costes:
-
-     1. Playfair Display es la cara de TODOS los encabezados, asi que cada
-        pagina pintaba sus titulos primero en Georgia y luego saltaba. Reflujo
-        garantizado, incluido el <h1> que es el elemento LCP.
-     2. Dos origenes de terceros en la ruta critica (DNS + TLS x2) y un punto
-        unico de fallo ajeno a la Universidad.
-     3. El atributo `onload` inline muere con cualquier CSP estricta.
-
-   Ahora los archivos viven en `src/assets/fonts/`, entran por el pipeline de
+/*
+   Los archivos viven en `src/assets/fonts/`, entran por el pipeline de
    Vite (hash + prefijo de base automaticos, sin `withBase()`) y el navegador
    los descubre al parsear este CSS, que es bloqueante.
 
@@ -52,7 +38,7 @@
    Las caras del sistema se piden con `local()` en orden de disponibilidad:
    Liberation Sans y Liberation Serif son las equivalentes metricas de Arial y
    Georgia en Linux, donde las de Microsoft no existen.
-   ============================================ */
+*/
 
 @font-face {
   font-family: "Inter";

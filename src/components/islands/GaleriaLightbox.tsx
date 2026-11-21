@@ -25,18 +25,6 @@ interface GaleriaLightboxProps {
 }
 
 /**
- * Rejilla de galeria con visor modal.
- *
- * Sustituye al carrusel anterior, que acumulaba cuatro problemas:
- *  - Autoplay cada 5 s sin ningun control de pausa, lo que incumple el criterio
- *    WCAG 2.2.2 y hostiga a quien lee despacio.
- *  - La pagina prometia "Desliza o usa las flechas" pero el componente no
- *    registraba ningun manejador tactil ni de puntero.
- *  - Debajo se repetian las mismas cinco fotos bajo el titulo "Todas las
- *    Imágenes", asi que la seccion prometia mas material del que existe.
- *  - Las miniaturas eran `div` con `cursor-pointer` y sin destino: senalaban una
- *    interaccion inexistente y eran invisibles para un lector de pantalla.
- *
  * Las URLs de imagen llegan ya resueltas desde `galeria.astro`: `astro:assets`
  * no esta disponible dentro de un componente React.
  */
@@ -170,9 +158,6 @@ export default function GaleriaLightbox({
             fuera es una comodidad, no la via de salida. Va `aria-hidden` y sin
             foco porque quien navega con teclado ya tiene Escape y el boton de
             cerrar; anunciarlo como un control mas solo añadiria ruido.
-
-            Antes el manejador vivia en el contenedor del dialogo, o sea un
-            `div` interactivo sin equivalente de teclado.
           */}
           <div
             aria-hidden="true"

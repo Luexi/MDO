@@ -9,11 +9,6 @@ import { imagenesGaleria } from "@/data/galeria";
  * Las variantes se generan aqui, en el servidor, y a la isla solo le llegan
  * URLs ya resueltas. `astro:assets` no existe dentro de un componente React,
  * asi que este es el punto correcto para pasar por el pipeline de imagen.
- *
- * Antes la galeria servia los cinco JPEG originales de 1200x900 (~800 KB en
- * total) tanto para las miniaturas de la rejilla, de unos 400 px, como para el
- * visor. Ahora la rejilla recibe 400/800 px en WebP y el visor 900/1400,
- * tambien en WebP, asi que cada superficie descarga lo que de verdad muestra.
  */
 const MINIATURA_SIZES = "(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 92vw";
 const COMPLETA_SIZES = "(min-width: 1024px) 56rem, 92vw";

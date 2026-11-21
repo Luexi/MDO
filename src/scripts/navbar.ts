@@ -1,12 +1,4 @@
 /**
- * Comportamiento de la barra de navegacion.
- *
- * Cubre los fallos detectados en la auditoria:
- *  - El boton de menu no exponia `aria-expanded` ni `aria-controls`, asi que
- *    nada anunciaba que el menu se habia abierto.
- *  - Escape no cerraba el menu y el foco ni se movia ni quedaba contenido.
- *  - La pagina de fondo seguia desplazandose con el menu movil abierto.
- *
  * Los menus desplegables de escritorio siguen el patron de menu-boton: el
  * disparador conserva el foco, Escape cierra y devuelve el foco, y un clic
  * fuera o el foco saliendo del grupo tambien cierran.

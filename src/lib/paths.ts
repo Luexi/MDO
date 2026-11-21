@@ -1,15 +1,8 @@
 /**
  * Prefija una ruta absoluta del sitio con la base de despliegue.
  *
- * El sitio vive temporalmente en una subruta de GitHub Pages
- * (`luexi.github.io/MDO`) y migrara al dominio propio
- * `maestriadirecciondeorganizaciones.uagro.mx`, donde la base vuelve a ser `/`.
- *
- * Astro prefija por su cuenta los assets que empaqueta (`/_astro/*`) y las rutas
- * de pagina, pero NO reescribe los `src` ni los `href` que escribimos a mano ni
- * lo que vive en `public/`. Todo eso pasa por aqui.
- *
- * Cambiar de dominio es cambiar `PUBLIC_BASE_PATH` en el workflow de despliegue.
+ * Ver `docs/arquitectura-y-estructura.md`, «10. Base de despliegue y canonico», y
+ * `docs/despliegue-github-pages.md`, «4. Estado actual y cambio al dominio propio».
  */
 const RAW_BASE = import.meta.env.BASE_URL ?? "/";
 

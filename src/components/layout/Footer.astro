@@ -12,11 +12,9 @@ const anio = new Date().getFullYear();
     <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
       <div class="lg:col-span-2">
         {/*
-          Los logos van sobre una superficie clara en lugar de invertidos.
-          El filtro `brightness-0 invert` que se usaba antes colapsaba el escudo
-          de la UAGro, que tiene detalle interior fino, en un disco blanco
-          solido: el identificador principal de la institucion aparecia como una
-          mancha en todas las paginas del sitio.
+          Los logos van sobre una superficie clara en lugar de invertidos: el filtro
+          `brightness-0 invert` colapsa el escudo de la UAGro, que tiene detalle
+          interior fino, en un disco blanco solido.
         */}
         <div
           class="mb-5 inline-flex flex-wrap items-center gap-4 rounded-2xl bg-primary-foreground px-4 py-3"
@@ -115,12 +113,7 @@ const anio = new Date().getFullYear();
 
         <div class="md:text-right">
           <h2 class="mb-4 font-display text-lg font-semibold">Síguenos</h2>
-          {/*
-            Solo se enlazan cuentas reales del programa. Twitter y LinkedIn
-            apuntaban a las portadas genericas de esas redes, no a perfiles
-            propios, asi que se retiraron.
-          */}
-          {/* `p-3` sobre un icono de 20px da 44x44. Con `p-2` eran 36. */}
+          {/* `p-3` sobre un icono de 20px da 44x44, el objetivo tactil comodo. */}
           <div class="flex gap-3 md:justify-end">
             {
               redesSociales.map((red) => (

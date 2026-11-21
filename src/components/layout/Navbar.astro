@@ -119,10 +119,8 @@ const inicioActivo = esRutaActiva("/", currentPath);
 
       <div class="flex flex-shrink-0 items-center gap-2">
         {/*
-          Visible tambien en movil. Antes llevaba `hidden sm:block`, asi que en
-          telefono, que es el dispositivo mayoritario de esta audiencia, la
-          accion de conversion principal desaparecia de la barra y exigia abrir
-          primero el menu.
+          Visible tambien en movil: es el dispositivo mayoritario de esta audiencia y
+          la accion de conversion principal no debe exigir abrir primero el menu.
         */}
         <a
           href={withBase(ctaPrincipal.href)}
@@ -132,9 +130,8 @@ const inicioActivo = esRutaActiva("/", currentPath);
         </a>
 
         {/*
-          `p-2.5` sobre un icono de 24px da 44x44, el objetivo tactil comodo.
-          Con `p-2` quedaba en 40px, y en movil este boton es la unica puerta a
-          los doce destinos del sitio.
+          `p-2.5` sobre un icono de 24px da 44x44, el objetivo tactil comodo: en movil
+          este boton es la unica puerta a los doce destinos del sitio.
         */}
         <button
           type="button"

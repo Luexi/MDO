@@ -2,21 +2,7 @@ import type { Config } from "tailwindcss";
 
 /**
  * Escala de radios: se usa la escala por defecto de Tailwind, sin sobrescribir.
- *
- *   sm 0.125 · md 0.375 · lg 0.5 · xl 0.75 · 2xl 1 · 3xl 1.5  (rem)
- *
- * La configuracion anterior redefinia `lg`, `md`, `sm`, `2xl` y `3xl` pero
- * omitia `xl`, con lo que la escala quedaba invertida: `rounded-lg` (1rem)
- * resultaba MAS grande que `rounded-xl` (0.75rem) e identico a `rounded-2xl`.
- * Como `rounded-xl` es la clase mas usada del proyecto, la pieza mas comun era
- * la mas pequeña de las tres. Al no sobrescribir nada, la escala vuelve a ser
- * monotona y predecible.
- *
- * Convencion del proyecto:
- *   rounded-lg   -> elementos pequeños (enlaces de nav, insignias, cajas de icono)
- *   rounded-xl   -> controles (botones, campos, celdas de lista)
- *   rounded-2xl  -> contenedores (tarjetas, paneles, secciones)
- *   rounded-full -> elementos circulares o en pastilla
+ * Ver `docs/arquitectura-y-estructura.md`, «Escala de radios».
  */
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,ts,tsx}"],

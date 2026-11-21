@@ -10,10 +10,8 @@ on:
       - '*.md'
       - '*.MD'
       - 'docs/**'
-  # Permite lanzar el despliegue a mano desde la pestaña Actions.
   workflow_dispatch:
 
-# Permisos minimos que exige el despliegue a Pages.
 permissions:
   contents: read
   pages: write
@@ -30,34 +28,7 @@ jobs:
     name: Compilar sitio
     runs-on: ubuntu-latest
     env:
-      # ---------------------------------------------------------------
-      # CAMBIO DE DOMINIO
-      #
-      # SITE_URL y BASE_PATH dicen desde donde sirve ESTA compilacion.
-      # CANONICAL_URL dice cual de los destinos deben indexar los buscadores,
-      # y NO es este: es Vercel.
-      #
-      # El sitio publico de verdad es https://mdo-alpha.vercel.app, porque el QR
-      # del cartel impreso apunta ahi y porque
-      # maestriadirecciondeorganizaciones.uagro.mx redirige ahi. Esta
-      # compilacion de GitHub Pages existe pero nadie la enlaza, asi que declara
-      # el canonico de Vercel para no competir por la indexacion.
-      # La explicacion completa esta en src/lib/seo.ts.
-      #
-      # Cuando el area de sistemas haga que el dominio de la UAGro SIRVA el
-      # sitio en vez de redirigir, sustituir por:
-      #   PUBLIC_SITE_URL:      https://maestriadirecciondeorganizaciones.uagro.mx
-      #   PUBLIC_BASE_PATH:     /
-      #   PUBLIC_CANONICAL_URL: https://maestriadirecciondeorganizaciones.uagro.mx
-      # y crear el archivo public/CNAME con el dominio dentro.
-      #
-      # Ademas hay que actualizar, en la misma tanda, los otros tres sitios que
-      # declaran el canonico (los usa el despliegue de Vercel, que no lee estas
-      # variables):
-      #   - src/lib/seo.ts
-      #   - astro.config.mjs
-      #   - la linea `Sitemap:` de public/robots.txt
-      # ---------------------------------------------------------------
+      # Ver docs/despliegue-github-pages.md, «4. Estado actual y cambio al dominio propio».
       PUBLIC_SITE_URL: https://luexi.github.io
       PUBLIC_BASE_PATH: /MDO
       PUBLIC_CANONICAL_URL: https://mdo-alpha.vercel.app

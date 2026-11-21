@@ -5,22 +5,16 @@ export interface Tesis {
   generacion: string;
   director?: string;
   /**
-   * Enlace publico al PDF. Es OPCIONAL a proposito: sin el, `TesisCard` muestra
-   * el boton inhabilitado "En proceso" en lugar de un enlace vivo que termina
-   * en un error de Google Drive.
-   *
-   * No escribas aqui URLs de marcador: el guard de build
-   * (`scripts/check-enlaces.mjs`) falla la compilacion si las encuentra.
+   * Enlace publico al PDF. Es OPCIONAL a proposito: ver `README.md`, «Enlaces a
+   * documentos».
    */
   linkDrive?: string;
   resumen?: string;
 }
 
 /**
- * El `id` y la `label` usan el mismo guion normal a proposito. Antes la etiqueta
- * visible usaba guion medio ("2023–2025") y el identificador guion normal, de
- * modo que el mismo rango de generacion se escribia de dos formas en la misma
- * pantalla: guion medio en los filtros y guion normal en las insignias.
+ * El `id` y la `label` usan el mismo guion normal a proposito, para que el
+ * mismo rango de generacion no se escriba de dos formas en la misma pantalla.
  */
 export const generaciones = [
   { id: "2023-2025", label: "2023-2025" },
@@ -29,7 +23,6 @@ export const generaciones = [
 ];
 
 export const tesis: Tesis[] = [
-  // Generación 2023-2025
   {
     id: "t1",
     titulo:
@@ -61,7 +54,6 @@ export const tesis: Tesis[] = [
       "Investigación sobre la relación entre el liderazgo transformacional y el clima organizacional en instituciones de educación superior.",
   },
 
-  // Generación 2024-2026
   {
     id: "t4",
     titulo:

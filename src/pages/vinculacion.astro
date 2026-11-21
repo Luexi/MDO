@@ -19,9 +19,8 @@ const tituloTipo = {
 } as const;
 
 /*
- * Se recorren TODOS los tipos declarados en el modelo de datos. La version
- * anterior iteraba una lista fija sin "empresa", de modo que cualquier convenio
- * empresarial que se cargara despues habria desaparecido en silencio.
+ * Se recorren TODOS los tipos declarados en el modelo de datos: un convenio de
+ * cualquier tipo no puede desaparecer en silencio.
  */
 const tipos = ["universidad", "gobierno", "empresa", "organismo"] as const;
 

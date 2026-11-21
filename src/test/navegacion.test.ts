@@ -9,10 +9,7 @@ import {
 
 /*
  * `esRutaActiva` gobierna `aria-current="page"` y el resaltado del destino
- * activo. Tuvo un fallo que solo se veia inspeccionando el HTML compilado: al
- * normalizar quitando el ancla, en /convocatoria marcaba DOS destinos como
- * pagina actual, "Convocatoria" y "Preguntas frecuentes". Estas pruebas
- * existen para que ese fallo no pueda volver en silencio.
+ * activo.
  *
  * Nota: bajo Vitest, `import.meta.env.BASE_URL` es "/", asi que aqui se prueba
  * el comportamiento con base raiz. La correccion de base la cubre paths.test.ts.
@@ -35,7 +32,6 @@ describe("esRutaActiva", () => {
   });
 
   it("NO marca un destino con ancla como pagina actual", () => {
-    // El fallo original: este devolvia true y producia dos aria-current="page".
     expect(
       esRutaActiva("/convocatoria#preguntas-frecuentes", "/convocatoria"),
     ).toBe(false);

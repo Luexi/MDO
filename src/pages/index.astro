@@ -100,14 +100,6 @@ const logosInstitucionales = [
         de Organizaciones
       </h1>
 
-      {/*
-        El texto anterior decia "Forma parte de la élite directiva", que
-        contradecia al propio programa: el cartel oficial declara que forma
-        profesionales para fortalecer a las micro, pequeñas y medianas empresas
-        y favorecer a los sectores sociales productivos mas vulnerables, y
-        busca aspirantes "con alto sentido humano y responsabilidad social".
-        Una universidad publica de Guerrero no vende elite.
-      */}
       <p
         class="animate-fade-in mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
       >
@@ -118,9 +110,6 @@ const logosInstitucionales = [
       {/*
         Una accion principal y una secundaria, jerarquizadas por peso visual: el
         rojo solido lleva a la convocatoria, el contorno al plan de estudios.
-        Antes eran dos botones del mismo peso, uno azul y otro rojo, y el azul
-        (Plan de Estudios) ademas sacaba al usuario del sitio hacia un PDF de
-        Drive sin avisarlo. Hoy los dos destinos son paginas propias.
       */}
       <div
         class="animate-fade-in flex flex-col items-center justify-center gap-4 sm:flex-row"
@@ -147,10 +136,7 @@ const logosInstitucionales = [
   </section>
 
   {/*
-    El proceso de admision es lo primero bajo el pliegue. Antes la portada no
-    mostraba ni una fecha ni un requisito ni un paso: sus dos tarjetas
-    destacadas eran "Objetivos" y "Núcleo Académico", de modo que quien llegaba
-    preguntando "¿cómo entro?" no encontraba ninguna respuesta sin navegar.
+    El proceso de admision es lo primero bajo el pliegue.
   */}
   <section class="border-y border-border bg-card py-16" aria-labelledby="admision-titulo">
     <div class="mx-auto max-w-6xl px-4">
@@ -169,8 +155,7 @@ const logosInstitucionales = [
 
         {/*
           Solo se muestra si hay una etapa confirmada como vigente. Sin dato
-          verificado no se afirma nada: ver la nota de `src/data/admision.ts`
-          sobre la discrepancia entre el calendario publicado y el cartel.
+          verificado no se afirma nada.
         */}
         {
           etapaVigente && (
@@ -183,9 +168,7 @@ const logosInstitucionales = [
                 <p class="text-sm font-semibold text-primary">Etapa vigente</p>
                 <p class="text-sm text-foreground">{etapaVigente.fecha}</p>
                 {/*
-                  `text-foreground/80` y no `text-muted-foreground`: sobre
-                  `bg-primary/5` ese token cae a 4.46:1, por debajo del minimo
-                  AA. Ver la nota de `--muted-foreground` en global.css.
+                  Ver `docs/arquitectura-y-estructura.md`, «Contraste».
                 */}
                 <p class="text-sm text-foreground/80">{etapaVigente.evento}</p>
               </div>
@@ -336,8 +319,8 @@ const logosInstitucionales = [
   </section>
 
   {/*
-    El muro de logos institucionales vive bajo el heroe, no dentro. Dentro del
-    heroe empujaba el contenido y dejaba el logo de SECIHTI fuera de la primera
+    El muro de logos institucionales vive bajo el heroe, no dentro: dentro
+    empujaria el contenido y dejaria el logo de SECIHTI fuera de la primera
     pantalla en escritorio.
   */}
   <section class="border-t border-border py-12" aria-labelledby="respaldo-titulo">

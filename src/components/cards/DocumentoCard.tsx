@@ -28,9 +28,8 @@ export function DocumentoCard({ documento }: DocumentoCardProps) {
 
   return (
     // `h-full` y `flex-col` hacen que la tarjeta ocupe toda la celda del grid, y
-    // `mt-auto` ancla el boton al fondo de la TARJETA y no al final del texto.
-    // Sin esto, los botones de una misma fila aterrizaban a alturas distintas
-    // en cuanto las descripciones diferian en numero de lineas.
+    // `mt-auto` ancla el boton al fondo de la TARJETA y no al final del texto: los
+    // botones de una misma fila quedan a la misma altura.
     <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
       <div className="flex flex-1 items-start gap-4">
         <div className="flex-shrink-0 rounded-xl bg-primary/10 p-3">
@@ -38,9 +37,8 @@ export function DocumentoCard({ documento }: DocumentoCardProps) {
         </div>
         <div className="flex-1">
           {/*
-           * La categoria ya la anuncia el <h2> del grupo que contiene esta
-           * tarjeta, asi que repetirla aqui en versalitas duplicaba el mismo
-           * texto seis veces en la pagina.
+           * La categoria ya la anuncia el <h2> del grupo que contiene esta tarjeta, asi
+           * que no se repite aqui.
            */}
           <h3 className="font-display text-lg font-semibold text-foreground">
             {documento.titulo}

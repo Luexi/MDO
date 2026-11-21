@@ -7,20 +7,18 @@ import { cva, type VariantProps } from "class-variance-authority";
  * Vive en su propio modulo por dos razones:
  *
  *  1. Un archivo que exporta a la vez un componente y una constante rompe el
- *     Fast Refresh de React, que era la unica advertencia de lint del proyecto.
+ *     Fast Refresh de React.
  *  2. Los archivos `.astro` necesitan las clases sin arrastrar el componente
  *     React ni su runtime.
  *
  * RADIO: la base es `rounded-xl`, que es lo que la convencion del proyecto
- * asigna a los controles (ver `tailwind.config.ts`). Antes era `rounded-md` y
- * las seis llamadas del sitio lo sobrescribian una por una con `rounded-xl`:
- * el valor por defecto no lo queria nadie.
+ * asigna a los controles (ver `tailwind.config.ts`).
  *
- * ALTURA: ningun tamaño baja de 44px (`h-11`). Antes `sm` daba 36px y
- * `default` 40px, por debajo del objetivo tactil comodo, y `sm` es justo el
- * tamaño de las llamadas a la accion de las tarjetas, que en movil son el
- * control mas pulsado del sitio. `sm` y `default` comparten altura a
- * proposito: se diferencian por el relleno horizontal y el cuerpo de texto.
+ * ALTURA: ningun tamaño baja de 44px (`h-11`), el objetivo tactil comodo, y
+ * `sm` es justo el tamaño de las llamadas a la accion de las tarjetas, que en
+ * movil son el control mas pulsado del sitio. `sm` y `default` comparten
+ * altura a proposito: se diferencian por el relleno horizontal y el cuerpo de
+ * texto.
  */
 export const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",

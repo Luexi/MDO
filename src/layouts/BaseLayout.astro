@@ -37,9 +37,8 @@ const {
 const currentPath = Astro.url.pathname;
 /*
  * Todas las URL absolutas cuelgan del host canonico, no del que sirve la
- * peticion. El sitio se publica a la vez en GitHub Pages y en Vercel, y antes
- * cada destino se declaraba canonico a si mismo: contenido duplicado en dos
- * dominios sin señal de cual indexar. Ver `src/lib/seo.ts`.
+ * peticion. El sitio se publica a la vez en GitHub Pages y en Vercel. Ver
+ * `src/lib/seo.ts`.
  */
 const canonicalUrl = canonical(currentPath);
 const homeUrl = `${canonicalBase()}/`;

@@ -1,10 +1,6 @@
 ---
 /**
- * Grupo de pestañas accesible.
- *
- * El estado visual se deriva de `aria-selected` mediante la variante `aria-*`
- * de Tailwind, en vez de una clase paralela. Asi la apariencia y lo que anuncia
- * un lector de pantalla no pueden desincronizarse: son el mismo atributo.
+ * Ver `docs/arquitectura-y-estructura.md`, «Patron de pestañas».
  *
  * Los nombres de slot son estaticos por exigencia del compilador de Astro
  * (`slot[name] must be a static string`), de ahi que los paneles se declaren
@@ -91,11 +87,6 @@ const panelProps = (indice: number) => ({
   {tabs.length === 3 && <div {...panelProps(2)}><slot name="panel-3" /></div>}
 </div>
 
-{/*
-  Sin JavaScript no hay conmutacion posible, asi que se revelan todos los
-  paneles y se oculta la barra. El contenido nunca queda inalcanzable, que es
-  justo lo que fallaba en la version anterior.
-*/}
 <noscript>
   <style>
     [data-tab-panel][hidden] {

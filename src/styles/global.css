@@ -4,14 +4,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
-   Sistema de diseño MDO UAGro
-   Maestría en Dirección de Organizaciones
-   ============================================ */
-
 @layer base {
   :root {
-    /* Fondo y superficies */
     --background: 228 33% 97%; /* #F6F7FB */
     --foreground: 222 47% 11%; /* #0F172A */
 
@@ -29,23 +23,7 @@
     --secondary-foreground: 222 47% 11%;
 
     --muted: 220 14% 96%;
-    /*
-     * Contraste verificado sobre las TRES superficies donde cae este color:
-     *
-     *   --background        4.89:1
-     *   --card              5.29:1
-     *   --muted             4.82:1
-     *
-     * Todas por encima del minimo AA de 4.5:1 para texto normal.
-     *
-     * El valor anterior (215 16% 47%) daba 4.35:1 sobre el fondo de pagina, de
-     * modo que el mismo token fallaba o pasaba segun donde cayera. Es el color
-     * de practicamente todo el cuerpo de texto del sitio.
-     *
-     * OJO: `bg-primary/5` es una CUARTA superficie y con ella este token da
-     * 4.46:1, por debajo del minimo. No combines `text-muted-foreground` con
-     * `bg-primary/5`; usa `text-foreground/80` en esos bloques.
-     */
+    /* Ver `docs/arquitectura-y-estructura.md`, «Contraste». */
     --muted-foreground: 215 18% 44%;
 
     /* Accent = azul UAGro claro (#1F3A8A) */
@@ -60,7 +38,6 @@
     --input: 220 13% 91%;
     --ring: 216 79% 20%;
 
-    /* Degradados de superficie */
     --gradient-spotlight: radial-gradient(
       ellipse 80% 50% at 50% -20%,
       hsl(var(--accent) / 0.15),
@@ -110,8 +87,7 @@
 
   /*
    * Las familias, incluidas las de reserva con metricas ajustadas, se declaran
-   * una sola vez en `tailwind.config.ts`. Antes se repetian aqui y alli, de
-   * modo que cambiar la pila exigia recordar los dos sitios.
+   * una sola vez en `tailwind.config.ts`.
    */
 
   ::selection {
@@ -136,19 +112,11 @@
     scroll-margin-top: 7rem;
   }
 
-  /* Foco visible y consistente en todo elemento interactivo. */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
 
-/*
- * Movimiento reducido.
- *
- * Antes el sitio declaraba `scroll-behavior: smooth` global, animaciones de
- * entrada y transiciones de hover sin ninguna guarda, de modo que quien activa
- * la preferencia del sistema recibia igual todo el movimiento.
- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -190,7 +158,6 @@
       0 4px 6px -4px hsl(var(--primary) / 0.05);
   }
 
-  /* Accesible para lectores de pantalla, invisible en pantalla. */
   .sr-only-focusable {
     @apply sr-only;
   }

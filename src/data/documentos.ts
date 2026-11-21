@@ -4,12 +4,8 @@ export interface Documento {
   descripcion: string;
   categoria: string;
   /**
-   * Enlace publico al documento. Es OPCIONAL a proposito: cuando falta, la
-   * tarjeta se muestra en estado "En proceso" con el boton inhabilitado, en
-   * lugar de ofrecer un boton vivo que lleva a un error de Google Drive.
-   *
-   * No escribas aqui URLs de marcador: el guard de build
-   * (`scripts/check-enlaces.mjs`) falla la compilacion si las encuentra.
+   * Enlace publico al documento. Es OPCIONAL a proposito: ver `README.md`,
+   * «Enlaces a documentos».
    */
   linkDrive?: string;
   icono: string;
@@ -37,8 +33,7 @@ export const documentos: Documento[] = [
   {
     id: "convocatoria-2027",
     // Lleva el ano porque identifica a UN documento concreto, el de la
-    // generacion que inicia en febrero de 2027. La tarjeta permanece en proceso
-    // hasta contar con un PDF o enlace oficial de descarga.
+    // generacion que inicia en febrero de 2027.
     titulo: "Convocatoria, generación febrero 2027",
     descripcion:
       "Convocatoria con requisitos, calendario y criterios de selección.",

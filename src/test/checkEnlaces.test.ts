@@ -13,10 +13,10 @@ const reglas = (texto: string): string[] =>
   (analizar(texto) as Hallazgo[]).map((h) => h.regla);
 
 /*
- * El guard de build es lo unico que impide reeditar los errores que ya
- * estuvieron en produccion: once URLs de marcador, anclas muertas y, mas
- * recientemente, seis enlaces envolviendo un boton. Si el guard se rompe, se
- * rompe en silencio y nadie se entera hasta que el fallo vuelve a publicarse.
+ * El guard de build es lo unico que impide reeditar errores que ya estuvieron
+ * en produccion (URLs de marcador, anclas muertas, enlaces envolviendo un
+ * boton). Si el guard se rompe, se rompe en silencio y nadie se entera hasta
+ * que el fallo vuelve a publicarse.
  */
 describe("regla placeholder", () => {
   it("detecta una URL de marcador", () => {
@@ -56,8 +56,7 @@ describe("regla host-cableado", () => {
   });
 
   it("NO molesta cuando el host se menciona en prosa o en configuracion", () => {
-    // Esto es exactamente lo que hace `src/lib/seo.ts`, y la regla anterior lo
-    // bloqueaba: prohibia el dominio del que depende el QR del cartel impreso.
+    // Esto es exactamente lo que hace `src/lib/seo.ts`.
     expect(
       reglas('// El sitio tambien se publica en mdo-alpha.vercel.app'),
     ).toEqual([]);
