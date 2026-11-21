@@ -135,9 +135,9 @@ Consecuencia práctica: cambiar de dominio es editar dos variables de entorno en
 
 ## 7. Ciclo de Vida y Despliegue
 
-1. **Desarrollo (`npm run dev`)**: servidor local en `http://localhost:8080/MDO` con recarga en caliente.
+1. **Desarrollo (`pnpm run dev`)**: servidor local en `http://localhost:8080/MDO` con recarga en caliente.
 
-2. **Construcción (`npm run build`)**, en tres etapas:
+2. **Construcción (`pnpm run build`)**, en tres etapas:
    - `check-enlaces`: falla si hay URLs de marcador, anclas vacías o referencias al hosting anterior.
    - `astro check`: validación de tipos.
    - `astro build`: genera `dist/`.
@@ -148,8 +148,8 @@ Consecuencia práctica: cambiar de dominio es editar dos variables de entorno en
 
 1. Modificar contenido en `src/data/`.
 2. Subir imágenes a `public/assets/` con `width` y `height` declarados en el marcado.
-3. Probar localmente (`npm run dev`).
-4. Verificar (`npm run lint`, `npm run test`, `npm run build`).
+3. Probar localmente (`pnpm run dev`).
+4. Verificar (`pnpm run lint`, `pnpm run test`, `pnpm run build`).
 5. Push a `main`: el despliegue es automático.
 
 Ver `docs/guia-edicion-y-mantenimiento.md` para el detalle por tipo de cambio y `docs/despliegue-github-pages.md` para el procedimiento de dominio.

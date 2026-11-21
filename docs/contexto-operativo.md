@@ -1,11 +1,11 @@
 # Contexto Operativo del Proyecto
 
-Fecha de actualizacion: 2026-08-05
+Fecha de actualizacion: 2026-11-21
 
 ## 1. Estado funcional
 
 - Sitio estatico en Astro. Una sola isla React (`GaleriaLightbox`); el resto del comportamiento es JavaScript vanilla en `src/scripts/`.
-- Build validado con `npm run build`: guard de enlaces, `astro check` y compilacion.
+- Build validado con `pnpm run build`: guard de enlaces, `astro check` y compilacion.
 - Rutas principales, ruta dinamica de profesores y `/plan-estudios` activas, con sitemap generado.
 - Convocatoria para la generacion febrero 2027 publicada, con pre-registro del 19 al 30 de octubre de 2026.
 
@@ -31,6 +31,30 @@ una direccion compite por la indexacion. Ver `src/lib/seo.ts`.
 de redirigir, y pase a ser el canonico. Es lo que corresponde a un programa
 institucional: hoy la barra de direcciones muestra `mdo-alpha.vercel.app`,
 incluido para los evaluadores del SNP.
+
+### Solo pnpm
+
+Desde el 2026-11-21 el sitio se instala solo con pnpm, por orden de Luis del
+2026-11-20 para todos sus proyectos («Hay que implementarlo en todos mis
+proyectos»; plan: «Sí, arranca»), con un dia de espera para versiones nuevas.
+
+- `packageManager` fija `pnpm@12.21.0` y el unico lockfile es `pnpm-lock.yaml`,
+  con las mismas versiones que el `package-lock.json` de npm salvo copias que
+  pnpm une (las explica el informe de la migracion en el Taller).
+- `pnpm-workspace.yaml` lleva los ajustes: `minimumReleaseAge: 1440`,
+  `strictDepBuilds: true` y `allowBuilds` con cada script de instalacion
+  denegado y su motivo.
+- Dos guardas: el `preinstall` corta una instalacion que no haga pnpm, tambien
+  en Vercel, y `pnpm run check:pnpm` (en cada push, `controles.yml`) falla si
+  vuelve otro lockfile, un comando de npm en lo vigente o una accion de GitHub
+  sin SHA. Su prueba es `src/test/soloPnpm.test.ts`.
+- `docs/migracion-astro.md` es historia y conserva sus comandos de npm; la
+  guarda le pone un tope que no crece. Lo nuevo se escribe con pnpm.
+- Con pnpm los argumentos van sin `--` delante: pnpm se lo pasa literal al
+  comando.
+- Descartado: seguir con npm, que no tiene la espera de un dia ni bloquea
+  scripts de instalacion, y el hoisting de compatibilidad, que no hace falta
+  porque ninguna dependencia queda sin declarar.
 
 ## 2. Cambios aplicados el 2026-08-05
 
@@ -263,7 +287,7 @@ Nota: las semblanzas usan "SNI" y `/objetivos` usa "SNII". No se unifico porque 
 - Toda ruta interna nueva se escribe con `withBase()`.
 - Si un documento no existe todavia, omite `linkDrive`; no inventes URLs.
 - Manten UTF-8 sin BOM en archivos TS y MD.
-- Antes de push: `npm run lint`, `npm run test` y `npm run build`. El workflow los repite y no publica si fallan. Ahora los tres verifican algo de verdad.
+- Antes de push: `pnpm run lint`, `pnpm run test` y `pnpm run build`. El workflow los repite y no publica si fallan. Ahora los tres verifican algo de verdad.
 - Si reemplazas fotos, conserva el naming por slug para no romper rutas.
 - **Fotos de galeria: van en `src/assets/galeria/` e importadas**, no en `public/`. Astro genera las variantes. Los logos y el cartel si viven en `public/` porque necesitan URL estable.
 - Toda `<img>` declara `width` y `height`.

@@ -1,0 +1,22 @@
+# Ajustes de pnpm (solo pnpm, ver docs/contexto-operativo.md). Sin paquetes:
+# el sitio vive en la raiz. pnpm 11+ solo lee ajustes de este archivo; .npmrc
+# queda para registro y autenticacion.
+
+# Ninguna version publicada hace menos de 1 dia (1440 minutos), por orden de Luis.
+minimumReleaseAge: 1440
+
+# Un script de instalacion sin decidir hace fallar la instalacion.
+strictDepBuilds: true
+
+# Scripts de instalacion (los que el package-lock.json marcaba con
+# hasInstallScript): ninguno hace falta; cada uno con su motivo:
+# - esbuild: el postinstall solo comprueba el binario de la
+#   plataforma, que llega como dependencia opcional (@esbuild/<plataforma>); si
+#   faltara, lo descargaria por su cuenta, fuera del lockfile.
+# - sharp: el install solo comprueba si hay que compilar contra un libvips del
+#   sistema; el binario llega como dependencia opcional (@img/sharp-<plataforma>).
+# - fsevents: solo macOS; trae su binario ya compilado.
+allowBuilds:
+  esbuild: false
+  fsevents: false
+  sharp: false

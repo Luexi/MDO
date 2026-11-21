@@ -43,17 +43,19 @@ redirigiendo al dominio propio.
 
 **Vercel** compila desde `main` por su cuenta en cada push, con los valores por
 defecto de `astro.config.mjs` (base `/`). No lee las variables del workflow: su
-canonico sale del valor escrito en el codigo.
+canonico sale del valor escrito en el codigo. Instala con pnpm, que detecta por
+`pnpm-lock.yaml`, en la version de `packageManager`; el `preinstall` corta el
+build si instalara otro gestor.
 
 **GitHub Pages** usa `.github/workflows/deploy.yml`, que se dispara en cada
 `push` a `main` y tambien a mano desde la pestaña **Actions**. El workflow:
 
-1. Instala dependencias con `npm ci`.
-2. Corre `npm run lint` y `npm test`.
-3. Compila con `npm run build`, que incluye el guard de enlaces y `astro check`.
+1. Instala dependencias con `pnpm install --frozen-lockfile`.
+2. Corre `pnpm run lint` y `pnpm test`.
+3. Compila con `pnpm run build`, que incluye el guard de enlaces y `astro check`.
 4. Sube `dist/` como artefacto y lo publica en Pages.
 
-**Cambios solo de documentacion.** Un push que solo toca archivos `*.md`/`*.MD` de la raiz o `docs/**` no dispara el workflow (`paths-ignore` en `deploy.yml`) y Vercel omite el build con `ignoreCommand` en `vercel.json` (`scripts/vercel-ignore-build.mjs`: compara contra `VERCEL_GIT_PREVIOUS_SHA` y, ante cualquier duda, construye). El despliegue a mano desde **Actions** sigue disponible.
+**Cambios solo de documentacion.** Un push que solo toca archivos `*.md`/`*.MD` de la raiz o `docs/**` no dispara el workflow (`paths-ignore` en `deploy.yml`) y Vercel omite el build con `ignoreCommand` en `vercel.json` (`scripts/vercel-ignore-build.mjs`: compara contra `VERCEL_GIT_PREVIOUS_SHA` y, ante cualquier duda, construye). El despliegue a mano desde **Actions** sigue disponible. La guarda `solo-pnpm` (`.github/workflows/controles.yml`) si corre en todo push.
 
 Si el lint, las pruebas o el guard fallan, **no se publica nada**. Es intencional: evita repetir el episodio de tener enlaces de marcador en produccion.
 
@@ -169,7 +171,7 @@ maestriadirecciondeorganizaciones  CNAME  luexi.github.io.
 
 ## 5. Desarrollo local
 
-`npm run dev` y `npm run preview` respetan la misma base, asi que el sitio local vive en:
+`pnpm run dev` y `pnpm run preview` respetan la misma base, asi que el sitio local vive en:
 
 ```text
 http://localhost:8080/MDO
@@ -180,8 +182,8 @@ Si abres `http://localhost:8080` sin la subruta veras un 404. Es el comportamien
 Para probar en local como se vera con el dominio propio:
 
 ```bash
-PUBLIC_BASE_PATH=/ PUBLIC_SITE_URL=https://maestriadirecciondeorganizaciones.uagro.mx npm run build
-npm run preview
+PUBLIC_BASE_PATH=/ PUBLIC_SITE_URL=https://maestriadirecciondeorganizaciones.uagro.mx pnpm run build
+pnpm run preview
 ```
 
 ## 6. Guard de enlaces
@@ -208,14 +210,14 @@ Para expresar "este documento todavia no existe", **omite el campo `linkDrive`**
 Ejecutarlo suelto:
 
 ```bash
-npm run check:enlaces
+pnpm run check:enlaces
 ```
 
 ## 7. Diagnostico
 
 **El sitio publica pero sin estilos ni imagenes.** La base no coincide con la URL real. Revisa `PUBLIC_BASE_PATH` en el workflow contra la URL que muestra Settings > Pages.
 
-**El workflow falla en "Verificar lint" o "Ejecutar pruebas".** Reproduce en local con `npm run lint` y `npm test`. El despliegue no continua a proposito.
+**El workflow falla en "Verificar lint" o "Ejecutar pruebas".** Reproduce en local con `pnpm run lint` y `pnpm test`. El despliegue no continua a proposito.
 
 **El workflow falla en "Compilar" con `check-enlaces`.** La salida indica archivo, linea y motivo. Corrige el enlace o retira el campo.
 

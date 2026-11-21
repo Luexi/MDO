@@ -1,5 +1,5 @@
 // Ignored Build Step de Vercel (`ignoreCommand` en vercel.json): exit 0 salta
-// el deploy y exit 1 construye. Corre antes de `npm install`, asi que solo usa
+// el deploy y exit 1 construye. Corre antes de instalar dependencias, asi que solo usa
 // Node y git. Salta unicamente si TODO lo cambiado desde el ultimo deploy es
 // documentacion (`*.md`/`*.MD` de la raiz o archivos bajo `docs/`; un `.md` en
 // otra carpeta, como `src/`, puede ser contenido publicado y se construye);

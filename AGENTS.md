@@ -41,5 +41,5 @@ Antes de pruebas costosas, comprueba puertos, servicios y configuración sin sec
 Aísla o coordina las pruebas pesadas; no detengas procesos ajenos.
 
 - Solo documentación interna: revisa enlaces, coherencia con README y `git diff --check`.
-- Para código o contenido del sitio, sigue el flujo del README: `npm run lint`, `npm run test`, `npm run build` y revisión visual local.
+- Para código o contenido del sitio, sigue el flujo del README: `pnpm run lint`, `pnpm run test`, `pnpm run build` y revisión visual local.
 - Reporta archivos cambiados, comprobaciones y pendientes; distingue resultado local de publicación.

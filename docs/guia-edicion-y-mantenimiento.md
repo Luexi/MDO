@@ -14,14 +14,14 @@ Guia operativa para editar contenido, imagenes, secciones y componentes sin romp
    <a href={withBase("/convocatoria")}>Convocatoria</a>
    ```
 
-2. **Si un documento no existe, omite el campo `linkDrive`.** No inventes una URL ni apuntes a un archivo que aun no subes. La tarjeta se renderiza sola con la insignia "En proceso" (`src/components/ui/EstadoEnProceso.tsx`), y `npm run build` falla si detecta marcadores.
+2. **Si un documento no existe, omite el campo `linkDrive`.** No inventes una URL ni apuntes a un archivo que aun no subes. La tarjeta se renderiza sola con la insignia "En proceso" (`src/components/ui/EstadoEnProceso.tsx`), y `pnpm run build` falla si detecta marcadores.
 
 3. **Los datos de contacto salen de un unico archivo**, `src/data/contacto.ts`. No escribas correos ni telefonos sueltos en las paginas.
 
 ## 1. Checklist rapido antes de cambiar
 
-1. `npm install` (si no instalaste deps)
-2. `npm run dev` y abre `http://localhost:8080/MDO`
+1. `pnpm install` (si no instalaste deps)
+2. `pnpm run dev` y abre `http://localhost:8080/MDO`
 3. Identifica el tipo de cambio: contenido, assets, estructura visual o nueva funcionalidad
 
 ## 2. Edicion de contenido (caso mas comun)
@@ -212,10 +212,10 @@ Los nombres de slot son fijos (`panel-1`, `panel-2`, `panel-3`) porque Astro exi
 ## 9. Flujo seguro para cambios
 
 1. Editar archivos
-2. `npm run lint`
-3. `npm run test`
-4. `npm run build`
-5. Revisar en `npm run preview` (recuerda la subruta `/MDO`)
+2. `pnpm run lint`
+3. `pnpm run test`
+4. `pnpm run build`
+5. Revisar en `pnpm run preview` (recuerda la subruta `/MDO`)
 6. Commit y PR contra `main`
 
 El workflow de despliegue repite lint, pruebas y build. Si algo falla, no publica.
@@ -237,7 +237,7 @@ La salida indica archivo, linea y motivo. O publicas el destino real, o retiras 
 
 ### Cambie datos pero no se actualiza
 
-Reinicia `npm run dev` y limpia cache del navegador.
+Reinicia `pnpm run dev` y limpia cache del navegador.
 
 ### El build falla en tipos
 
@@ -260,7 +260,7 @@ Verifica clases responsive de Tailwind y prueba con viewport real en devtools. C
 - Galeria y logos cargan bien
 - Enlaces externos correctos
 - Recorrido completo con teclado en pestañas, menu movil y visor de galeria
-- `npm run build` sin errores
+- `pnpm run build` sin errores
 
 ## 13. Contacto tecnico interno
 

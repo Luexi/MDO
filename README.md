@@ -33,24 +33,27 @@ sistemas. Ver `docs/despliegue-github-pages.md`.
 ## 2) Requisitos
 
 - Node.js 20+
-- npm 10+
+- pnpm 12.21.0, fijado en `packageManager`. Se instala solo con pnpm: con npm la instalacion falla a proposito (ver «Solo pnpm» en `docs/contexto-operativo.md`)
 
 ## 3) Comandos
 
 ```bash
-npm install
-npm run dev
-npm run build
-npm run preview
-npm run lint
-npm run test
-npm run check:enlaces
+pnpm install --frozen-lockfile
+pnpm run dev
+pnpm run build
+pnpm run preview
+pnpm run lint
+pnpm run test
+pnpm run check:enlaces
+pnpm run check:pnpm
 ```
 
 - `dev`: servidor local en `http://localhost:8080/MDO`
 - `build`: valida enlaces, corre `astro check` y genera el sitio en `dist/`
 - `preview`: sirve localmente lo generado en `dist/`
 - `check:enlaces`: guard que falla si hay URLs de marcador o anclas vacias
+- `check:pnpm`: guard que falla si vuelve npm (lockfile, comandos) o una accion de GitHub sin SHA; corre en cada push
+- Los argumentos van sin `--` delante (`pnpm run dev --open`): pnpm se lo pasa literal al comando
 
 > El sitio vive en la subruta `/MDO` mientras esta en GitHub Pages de proyecto,
 > asi que en local tambien. Abrir `http://localhost:8080` sin la subruta da 404,
@@ -60,8 +63,8 @@ npm run check:enlaces
 
 1. Crea una rama para el cambio.
 2. Edita contenido (normalmente en `src/data/*`) o componentes y paginas.
-3. Ejecuta `npm run lint`, `npm run test` y `npm run build`.
-4. Valida visualmente en `npm run dev`.
+3. Ejecuta `pnpm run lint`, `pnpm run test`, `pnpm run check:pnpm` y `pnpm run build`.
+4. Valida visualmente en `pnpm run dev`.
 5. Haz commit con mensaje claro y abre PR contra `main`.
 
 ## 5) Estructura del proyecto (resumen)
@@ -112,7 +115,7 @@ Escribir `/assets/...` directo funciona en local y se rompe en produccion.
 
 Si un documento todavia no tiene URL publica, **omite el campo `linkDrive`**. La
 tarjeta se renderiza con la insignia "En proceso". No inventes URLs:
-`npm run build` falla si detecta marcadores.
+`pnpm run build` falla si detecta marcadores.
 
 ### Enlaces con apariencia de boton
 

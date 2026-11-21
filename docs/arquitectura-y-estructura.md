@@ -237,7 +237,10 @@ canonica y el mismo sitemap. Ver `docs/despliegue-github-pages.md`.
 
 - `astro.config.mjs`: integraciones, output estatico, `site` y `base` desde variables de entorno
 - `.github/workflows/deploy.yml`: lint, pruebas, build y publicacion en Pages
+- `.github/workflows/controles.yml`: guarda `solo-pnpm` en cada push
 - `scripts/check-enlaces.mjs`: guard de enlaces, corre antes de `astro build`
+- `pnpm-workspace.yaml`: ajustes de pnpm (edad minima de versiones, scripts de instalacion)
+- `scripts/check-package-manager.mjs` y `scripts/lib/solo-pnpm.mjs`: guarda `solo-pnpm`; `scripts/solo-pnpm-preinstall.mjs`, su `preinstall`
 - `tsconfig.json`: alias `@/*` a `src/*`
 - `postcss.config.js`: Tailwind + Autoprefixer
 - `eslint.config.js`: reglas lint
@@ -245,7 +248,7 @@ canonica y el mismo sitemap. Ver `docs/despliegue-github-pages.md`.
 
 ## 12. Build y despliegue
 
-- Build local: `npm run build` (guard de enlaces + `astro check` + `astro build`)
+- Build local: `pnpm run build` (guard de enlaces + `astro check` + `astro build`)
 - Salida: `dist/`
 - Despliegue: automatico en push a `main` via GitHub Actions
 
@@ -253,7 +256,7 @@ canonica y el mismo sitemap. Ver `docs/despliegue-github-pages.md`.
 
 - `dist/`: artefactos de compilacion
 - `.astro/`: archivos generados por Astro
-- `package-lock.json`: no editar a mano
+- `pnpm-lock.yaml`: no editar a mano (lo escribe `pnpm install`)
 
 ## 14. Reglas de evolucion del proyecto
 
