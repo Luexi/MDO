@@ -153,10 +153,13 @@ nueva" para lectores de pantalla.
 
 ## 8) Deploy
 
-Cada push a `main` despliega en Vercel, que sirve el sitio publico, y GitHub
-Actions publica la copia de respaldo en GitHub Pages; un push que solo toca
-documentacion no dispara ninguno de los dos. Ver `docs/despliegue-github-pages.md`
-para los tres destinos y el procedimiento de cambio al dominio propio.
+Cada push a `main` lo compilan por separado Vercel, que sirve el sitio publico,
+y GitHub Actions, que publica la copia de respaldo en GitHub Pages. Los dos
+corren lint, pruebas y build, en ese orden; si algo falla, ese destino no publica
+y sigue con la version anterior. En Vercel el orden lo fija `buildCommand` en
+`vercel.json`. Un push que solo toca documentacion no dispara ninguno de los dos.
+Ver `docs/despliegue-github-pages.md` para los tres destinos, lo que ese freno no
+cubre y el procedimiento de cambio al dominio propio.
 
 ## 9) Nota importante
 

@@ -1,3 +1,4 @@
 {
+  "buildCommand": "pnpm run lint && NODE_ENV=test pnpm run test && pnpm run build",
   "ignoreCommand": "node scripts/vercel-ignore-build.mjs"
 }

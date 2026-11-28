@@ -1,6 +1,6 @@
 # Despliegue
 
-Fecha: 2026-08-05
+Fecha: 2026-11-28
 
 ## 0. Los tres destinos, y cual es el que importa
 
@@ -48,6 +48,17 @@ canonico sale del valor escrito en el codigo. Instala con pnpm, que detecta por
 build si instalara otro gestor. Compila con Node 26: `engines.node` de
 `package.json` manda sobre el Node del ajuste del proyecto de Vercel.
 
+Su comando de compilacion es el `buildCommand` de `vercel.json`, que manda sobre
+el ajuste del panel y sobre el `build` de `package.json`:
+
+```bash
+pnpm run lint && NODE_ENV=test pnpm run test && pnpm run build
+```
+
+Cada paso corre solo si el anterior pasa. `NODE_ENV=test` va solo en las
+pruebas: si heredan `NODE_ENV=production`, `checkEnlaces.test.ts` no carga y el
+despliegue fallaria sin que haya un error en el sitio.
+
 **GitHub Pages** usa `.github/workflows/deploy.yml`, que se dispara en cada
 `push` a `main` y tambien a mano desde la pestaña **Actions**. El workflow:
 
@@ -58,7 +69,9 @@ build si instalara otro gestor. Compila con Node 26: `engines.node` de
 
 **Cambios solo de documentacion.** Un push que solo toca archivos `*.md`/`*.MD` de la raiz o `docs/**` no dispara el workflow (`paths-ignore` en `deploy.yml`) y Vercel omite el build con `ignoreCommand` en `vercel.json` (`scripts/vercel-ignore-build.mjs`: compara contra `VERCEL_GIT_PREVIOUS_SHA` y, ante cualquier duda, construye). El despliegue a mano desde **Actions** sigue disponible. La guarda `solo-pnpm` (`.github/workflows/controles.yml`) si corre en todo push.
 
-Si el lint, las pruebas o el guard fallan, **no se publica nada**. Es intencional: evita repetir el episodio de tener enlaces de marcador en produccion.
+**Si algo falla.** Cuando fallan el lint, las pruebas, el guard de enlaces o `astro check`, el destino que los corre **no publica ese cambio**: Vercel marca el despliegue con error y el sitio publico sigue con el ultimo que salio bien; en Pages falla el workflow y queda la copia anterior. Cada destino decide por su cuenta y ninguno espera al otro. Es intencional: evita repetir el episodio de tener enlaces de marcador en produccion.
+
+**Lo que este freno no cubre.** La guarda `solo-pnpm` corre aparte y ningun destino la espera. Volver a un despliegue anterior desde el panel de Vercel (rollback) publica algo ya compilado, sin correr nada. Y un commit que quite el `buildCommand` quita el freno de Vercel.
 
 ## 2. Configuracion inicial en GitHub (una sola vez)
 
@@ -221,5 +234,7 @@ pnpm run check:enlaces
 **El workflow falla en "Verificar lint" o "Ejecutar pruebas".** Reproduce en local con `pnpm run lint` y `pnpm test`. El despliegue no continua a proposito.
 
 **El workflow falla en "Compilar" con `check-enlaces`.** La salida indica archivo, linea y motivo. Corrige el enlace o retira el campo.
+
+**Vercel marca el despliegue con error.** Su registro dice en que paso se detuvo. Reproduce en local con `pnpm run lint` y `pnpm test` (y `pnpm run build` si llego hasta ahi). El sitio publico sigue en la version anterior.
 
 **404 al entrar por el dominio propio.** Falta `public/CNAME` o el DNS aun no propaga. Ambos deben estar antes de que Pages sirva el dominio.

@@ -2,7 +2,7 @@
 
 Este documento proporciona un análisis detallado de la estructura, propósito, arquitectura y funcionamiento del sitio web de la **Maestría en Dirección de Organizaciones (MDO)** de la Universidad Autónoma de Guerrero.
 
-Última actualización: 2026-11-21
+Última actualización: 2026-11-28
 
 ## 1. Propósito del Proyecto
 
@@ -142,7 +142,7 @@ Consecuencia práctica: cambiar de base o de dominio es editar variables de ento
    - `astro check`: validación de tipos.
    - `astro build`: genera `dist/`.
 
-3. **Producción**: Vercel compila y publica el sitio público en cada push a `main`. GitHub Actions ejecuta lint, pruebas y build y publica `dist/` en Pages como respaldo; si algo falla ahí, no se publica la copia. Un push que solo toca documentación no despliega en ninguno.
+3. **Producción**: en cada push a `main`, Vercel (sitio público) y GitHub Actions (respaldo en Pages) ejecutan por separado lint, pruebas y build; si algo falla, ese destino no publica. Un push que solo toca documentación no despliega en ninguno.
 
 ## 8. Mantenimiento
 

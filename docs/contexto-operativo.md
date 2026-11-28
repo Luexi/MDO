@@ -1,6 +1,6 @@
 # Contexto Operativo del Proyecto
 
-Fecha de actualizacion: 2026-11-21
+Fecha de actualizacion: 2026-11-28
 
 ## 1. Estado funcional
 
@@ -66,6 +66,18 @@ proyectos»; plan: «Sí, arranca»), con un dia de espera para versiones nuevas
 - Descartado: seguir con npm, que no tiene la espera de un dia ni bloquea
   scripts de instalacion, y el hoisting de compatibilidad, que no hace falta
   porque ninguna dependencia queda sin declarar.
+
+### Publicar solo con lint y pruebas en verde
+
+Desde el 2026-11-28, `vercel.json` hace que Vercel corra lint y pruebas antes de
+compilar. Hasta entonces corria solo `pnpm run build` y publicaba sin esperar a
+las pruebas: el 2026-11-21 el despliegue termino antes de que empezaran las de
+GitHub. El detalle esta en `docs/despliegue-github-pages.md`.
+
+Descartado: meter lint y pruebas en el `build` de `package.json`, que un ajuste
+del panel puede esquivar y que en Pages los correria dos veces; y resolverlo con
+ajustes del panel de Vercel o protegiendo `main`, que no quedan en el
+repositorio.
 
 ## 2. Cambios aplicados el 2026-08-05
 
@@ -298,7 +310,7 @@ Nota: las semblanzas usan "SNI" y `/objetivos` usa "SNII". No se unifico porque 
 - Toda ruta interna nueva se escribe con `withBase()`.
 - Si un documento no existe todavia, omite `linkDrive`; no inventes URLs.
 - Manten UTF-8 sin BOM en archivos TS y MD.
-- Antes de push: `pnpm run lint`, `pnpm run test` y `pnpm run build`. El workflow los repite y no publica si fallan. Ahora los tres verifican algo de verdad.
+- Antes de push: `pnpm run lint`, `pnpm run test` y `pnpm run build`. Vercel y el workflow de Pages los repiten y no publican si fallan. Ahora los tres verifican algo de verdad.
 - Si reemplazas fotos, conserva el naming por slug para no romper rutas.
 - **Fotos de galeria: van en `src/assets/galeria/` e importadas**, no en `public/`. Astro genera las variantes. Los logos y el cartel si viven en `public/` porque necesitan URL estable.
 - Toda `<img>` declara `width` y `height`.

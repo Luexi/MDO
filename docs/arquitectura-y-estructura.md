@@ -236,6 +236,7 @@ canonica y el mismo sitemap. Ver `docs/despliegue-github-pages.md`.
 ## 11. Configuracion clave
 
 - `astro.config.mjs`: integraciones, output estatico, `site` y `base` desde variables de entorno
+- `vercel.json`: comando de compilacion de Vercel (lint, pruebas y build) y omision de los push de solo documentacion
 - `.github/workflows/deploy.yml`: lint, pruebas, build y publicacion en Pages
 - `.github/workflows/controles.yml`: guarda `solo-pnpm` en cada push
 - `scripts/check-enlaces.mjs`: guard de enlaces, corre antes de `astro build`
@@ -250,7 +251,7 @@ canonica y el mismo sitemap. Ver `docs/despliegue-github-pages.md`.
 
 - Build local: `pnpm run build` (guard de enlaces + `astro check` + `astro build`)
 - Salida: `dist/`
-- Despliegue: automatico en push a `main` via GitHub Actions
+- Despliegue: automatico en push a `main`, en Vercel (sitio publico) y via GitHub Actions (respaldo en Pages). Ver `docs/despliegue-github-pages.md`
 
 ## 13. Que NO editar
 

@@ -218,7 +218,7 @@ Los nombres de slot son fijos (`panel-1`, `panel-2`, `panel-3`) porque Astro exi
 5. Revisar en `pnpm run preview` (sirve la base `/`, como Vercel)
 6. Commit local; subir a `main` publica y solo se hace con la orden de Luis
 
-El workflow de despliegue repite lint, pruebas y build. Si algo falla, no publica.
+Vercel y el workflow de GitHub Pages repiten lint, pruebas y build. Si algo falla, ese destino no publica.
 
 ## 10. Problemas comunes y solucion
 
