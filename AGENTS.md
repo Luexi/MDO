@@ -28,4 +28,5 @@ Prueba su recorrido en móvil y escritorio, con datos de prueba cuando hagan fal
 
 - Solo documentación interna: revisa enlaces, coherencia con README y `git diff --check`.
 - Para código o contenido del sitio, sigue el flujo del README: `pnpm run lint`, `pnpm run test`, `pnpm run check:pnpm`, `pnpm run build` y revisión visual local.
+- **Excepción de pruebas.** Cuando se ejecuta un despliegue a GitHub Pages o Vercel, debe pasar el análisis estático, la suite de Vitest y la compilación. En cada subida corre además la guarda de pnpm. De la regla global «cada archivo de prueba pertenece a un carril declarado» quedan aplazados el inventario por carril y el control que falla si falta el resultado de un caso esperado, incluidos los omitidos. Registra los huecos y continúa tu encargo. Corrígelos solo si el encargo los incluye.
 - Reporta archivos cambiados, comprobaciones y pendientes; distingue resultado local de publicación.
